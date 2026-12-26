@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample 07 — The Midnight Reissue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1510;--ink-2:#0e1c14;--moss:#173d2c;--green:#2f7a58;--green-2:#1f5b43;
+  --cream:#f3e8d0;--cream-2:#e8dabb;--paper:#f7eedb;--paper-2:#efe2c7;
+  --amber:#d9a441;--amber-2:#f2c56d;--rust:#bf5a3d;--muted:#9caa9e;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --shadow:0 36px 90px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;font-family:var(--sans);font-size:16px;line-height:1.58;color:var(--cream);
+  background-color:#07100b;
+  background-image:
+    radial-gradient(1100px 620px at 82% -8%,rgba(217,164,65,.15),transparent 62%),
+    radial-gradient(900px 600px at -10% 105%,rgba(47,122,88,.22),transparent 60%),
+    repeating-linear-gradient(90deg,rgba(243,232,208,.032) 0 1px,transparent 1px 78px),
+    repeating-linear-gradient(0deg,rgba(243,232,208,.032) 0 1px,transparent 1px 78px);
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.55) 100%)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.42;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+
+.casebar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px clamp(16px,3vw,28px);background:rgba(7,16,11,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(243,232,208,.14)}
+.casebar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,164,65,.6),transparent)}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-num{display:grid;place-items:center;width:46px;height:46px;flex:0 0 auto;background:var(--amber);color:#1a1307;border-radius:12px;font-family:var(--serif);font-size:20px;font-weight:900;letter-spacing:-.04em;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.brand strong{display:block;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.case-meta{display:flex;align-items:center;gap:14px;min-width:0}
+.case-label{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:6px;border:1px solid rgba(243,232,208,.2);background:rgba(243,232,208,.04);color:#b9c4b9}
+.chip::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.8}
+.chip.on{border-color:rgba(217,164,65,.7);color:#f1c36b;background:rgba(217,164,65,.1)}
+.chip.sold{border-color:rgba(191,90,61,.7);color:#e7a28e;background:rgba(191,90,61,.1)}
+.notes-btn{appearance:none;border:1px solid rgba(243,232,208,.25);background:rgba(243,232,208,.04);color:#d9d2bf;border-radius:8px;padding:6px 10px;font:600 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.notes-btn:hover{border-color:var(--amber);color:var(--amber-2)}
+
+.stage{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:clamp(22px,4vw,48px) clamp(14px,2.5vw,24px) 90px}
+.scene,.paper{position:relative;border-radius:28px;padding:clamp(22px,4.2vw,54px);margin:0 0 26px;overflow:hidden}
+.scene{color:var(--cream);background:linear-gradient(180deg,rgba(16,33,24,.94),rgba(8,17,12,.97));border:1px solid rgba(243,232,208,.15);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.05);counter-reset:choice}
+.scene::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(45deg,rgba(243,232,208,.022) 0 2px,transparent 2px 14px);opacity:.65}
+.scene > *{position:relative;z-index:1}
+.scene.ending{background:linear-gradient(180deg,rgba(24,49,36,.97),rgba(7,15,10,.99))}
+.paper{color:#18231c;background:linear-gradient(180deg,#fcf6e7 0%,#f4e8d0 100%);border:1px solid rgba(255,255,255,.55);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(24,35,28,.05)}
+.paper::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:linear-gradient(90deg,var(--green-2),var(--green) 45%,var(--amber));opacity:.95}
+
+.kicker{margin:0 0 12px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+.paper .kicker{color:var(--green-2)}
+h1,h2,h3{margin:0 0 16px;font-family:var(--serif);font-weight:700;line-height:1.02;letter-spacing:-.025em}
+h1{font-size:clamp(44px,7.5vw,82px);font-weight:900}
+h2{font-size:clamp(32px,4.8vw,52px);font-weight:900}
+.paper h2{font-size:clamp(28px,4vw,42px);color:#132018}
+h3{font-size:22px}
+h1:focus,h2:focus,h3:focus{outline:none}
+p{margin:0 0 14px}
+.prose{font-size:clamp(16.5px,1.7vw,18px);line-height:1.66}
+.prose p:last-child{margin-bottom:0}
+.muted{color:var(--muted)}
+.paper .muted{color:#667266}
+.small{font-size:12.5px;font-family:var(--mono);letter-spacing:.01em;line-height:1.5}
+strong{font-weight:600}
+
+.hero-title{font-size:clamp(52px,8vw,96px);line-height:.88;margin:0 0 24px}
+.hero-title span{display:block;margin-top:12px;font-family:var(--mono);font-size:clamp(10.5px,1.2vw,13px);font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);line-height:1.5}
+.intro{padding:0}
+.intro-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(24px,4vw,52px);align-items:start;padding:clamp(24px,4.4vw,56px)}
+.intro-copy{min-width:0}
+.intro-visual{margin:0;max-width:470px;justify-self:end;width:100%;position:sticky;top:90px}
+.photo-frame{position:relative;background:#f8efdc;padding:12px 12px 48px;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.55);transform:rotate(1.1deg)}
+.photo-frame img{display:block;width:100%;height:auto;border-radius:3px;filter:saturate(.94) contrast(1.04)}
+.photo-frame figcaption{position:absolute;left:17px;right:17px;bottom:15px;margin:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#445046;font-style:normal;line-height:1.3}
+.stamp{position:absolute;right:-12px;top:-18px;transform:rotate(6deg);border:2px solid var(--rust);color:var(--rust);padding:6px 10px;border-radius:4px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:rgba(248,239,220,.92);box-shadow:0 8px 20px rgba(0,0,0,.28)}
+
+.cast{display:grid;gap:10px;margin:0 0 24px}
+.cast-item{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:12px 14px;border:1px solid rgba(243,232,208,.16);border-radius:12px;background:rgba(243,232,208,.04)}
+.cast-item strong{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);padding-top:2px;line-height:1.4}
+.cast-item p{margin:0;font-size:14.5px;line-height:1.5;color:#d9d2bf}
+
+.guide{margin:0 0 18px;padding:13px 15px;border-left:3px solid var(--green-2);background:rgba(31,91,67,.08);border-radius:0 12px 12px 0;font-size:14.5px;line-height:1.5;color:#223027}
+.guide > strong{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-2);margin-bottom:5px}
+.guide p{margin:0}
+.scene .guide{background:rgba(217,164,65,.1);border-left-color:var(--amber);color:#e7dcc5}
+.scene .guide > strong{color:var(--amber)}
+.steps{margin:0;padding-left:20px;font-size:14.5px;line-height:1.5}
+.steps li{margin-bottom:6px}
+.steps li:last-child{margin-bottom:0}
+
+.start-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:28px;padding-top:22px;border-top:1px solid rgba(243,232,208,.16)}
+.field{flex:1 1 230px;max-width:320px}
+.field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+input[type=text]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(243,232,208,.25);background:rgba(243,232,208,.06);color:var(--cream);font:inherit}
+input[type=text]::placeholder{color:rgba(243,232,208,.35)}
+input[type=text]:focus{outline:2px solid var(--amber);outline-offset:2px}
+
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:12px;border:1px solid rgba(243,232,208,.28);background:rgba(243,232,208,.04);color:var(--cream);font:600 15px/1.2 var(--sans);cursor:pointer;transition:.18s ease}
+.btn:hover{transform:translateY(-1px);border-color:var(--amber);background:rgba(243,232,208,.08)}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1b1408}
+.btn.primary:hover{background:var(--amber-2);border-color:var(--amber-2)}
+.btn.ghost{background:transparent}
+.paper .btn{color:#17231c;border-color:rgba(23,35,28,.28);background:rgba(255,255,255,.35)}
+.paper .btn:hover{border-color:var(--green-2);background:#fff}
+.paper .btn.primary{background:var(--green-2);border-color:var(--green-2);color:#f7eedb}
+.paper .btn.primary:hover{background:var(--green)}
+.btn:focus-visible,.choice:focus-visible,.pin:focus-visible,.seg button:focus-visible,.loom-tile:focus-visible,.notes-btn:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+.choice{position:relative;display:block;width:100%;text-align:left;margin:12px 0;padding:18px 20px 18px 64px;border-radius:16px;border:1px solid rgba(243,232,208,.18);background:linear-gradient(180deg,rgba(243,232,208,.06),rgba(243,232,208,.025));color:var(--cream);cursor:pointer;transition:.2s ease;counter-increment:choice}
+.choice::before{content:counter(choice,decimal-leading-zero);position:absolute;left:18px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--amber);border:1px solid rgba(217,164,65,.4);border-radius:6px;padding:5px 6px;background:rgba(217,164,65,.08)}
+.choice strong{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.choice span{display:block;margin-top:5px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.choice:hover{border-color:rgba(217,164,65,.7);background:linear-gradient(180deg,rgba(217,164,65,.13),rgba(217,164,65,.05));transform:translateY(-1px)}
+.choice:hover span{color:#c9d4c9}
+.choice.locked,.choice:disabled{cursor:not-allowed;opacity:.5;transform:none;border-style:dashed}
+.choice .lock{color:#e7a28e;font-weight:600}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.pill{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:6px;border:1px solid rgba(243,232,208,.18);background:rgba(243,232,208,.04);color:#b9c4b9}
+.pill.yes{border-color:rgba(73,163,119,.6);color:#87d8ae;background:rgba(47,122,88,.16)}
+.pill.no{border-color:rgba(191,90,61,.6);color:#e7a28e;background:rgba(191,90,61,.14)}
+
+.figure{margin:0 0 24px}
+.figure img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(243,232,208,.15);background:#0d1812}
+.figure.wide img{aspect-ratio:16/7.5;object-fit:cover;border-radius:20px}
+figcaption{margin-top:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--muted);font-style:normal}
+
+.audio-box{background:#0d1b14;border:1px solid rgba(243,232,208,.15);border-radius:16px;padding:16px 18px;margin:18px 0 20px;color:var(--cream);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.audio-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.audio-ico{width:40px;height:40px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:#1a1307;font-size:14px;font-weight:700}
+.audio-head strong{display:block;font-size:15px;font-weight:600}
+.audio-head small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+audio{width:100%;height:42px;color-scheme:dark;accent-color:var(--amber)}
+.transcript{margin-top:18px;border:1px solid rgba(243,232,208,.2);border-radius:12px;background:rgba(243,232,208,.045);padding:12px 16px}
+.paper .transcript{background:#efe3ca;border-color:rgba(24,35,28,.22);color:#2a332b}
+.transcript summary{cursor:pointer;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--amber)}
+.paper .transcript summary{color:var(--green-2)}
+.transcript .tp{margin-top:12px;font-size:14px;line-height:1.62}
+.transcript .tp p{margin-bottom:10px}
+
+.sheet-meta{display:flex;justify-content:space-between;gap:10px;margin:-6px 0 20px;padding-bottom:12px;border-bottom:1px dashed rgba(24,35,28,.3);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#7a8579}
+.quiz-list{list-style:none;padding:0;margin:0}
+.q{padding:18px 20px;border:1px solid rgba(24,35,28,.16);border-radius:14px;margin:0 0 14px;background:rgba(255,255,255,.38)}
+.qtext{font-weight:600;margin-bottom:10px;font-size:16px;line-height:1.4}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:10px 12px;border:1px solid transparent;border-radius:10px;cursor:pointer;font-size:15px;line-height:1.45}
+.opt:hover{background:rgba(31,91,67,.08);border-color:rgba(31,91,67,.2)}
+.opt input{margin-top:4px;accent-color:var(--green-2);width:16px;height:16px;flex:0 0 auto}
+.q.ok{border-color:rgba(47,122,88,.55);background:rgba(47,122,88,.09)}
+.q.bad{border-color:rgba(191,90,61,.55);background:rgba(191,90,61,.08)}
+.your,.correct,.why{font-size:13px;margin:7px 0 0;line-height:1.5}
+.your{font-family:var(--mono)}
+.correct{color:#1b6b4a;font-weight:600;font-family:var(--mono)}
+.why{color:#657165;font-size:13.5px}
+.scoreline{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;background:rgba(31,91,67,.12);border:1px solid rgba(31,91,67,.3);color:#15543a;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 20px}
+.review .q:last-child{margin-bottom:0}
+
+.social{max-width:520px;margin:0 auto 24px;background:#0c1812;color:#f1e6cf;border-radius:24px;border:1px solid rgba(243,232,208,.18);overflow:hidden;box-shadow:0 26px 60px rgba(10,20,14,.35)}
+.post-head{display:flex;justify-content:space-between;gap:10px;padding:14px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:#0f1f17;border-bottom:1px solid rgba(243,232,208,.12);color:#e9ddc6}
+.post-head span{color:#8fa095}
+.social img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.post-cap{padding:14px 18px 0;font-size:15px;line-height:1.45}
+.metrics{padding:8px 18px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:#8fa095}
+.comments{padding:0 18px 10px}
+.comment{display:flex;gap:8px;padding:10px 0;border-top:1px solid rgba(243,232,208,.1);font-size:13px;line-height:1.5}
+.comment b{color:var(--amber-2);font-family:var(--mono);font-weight:500;white-space:nowrap}
+.dm,.linkbox{margin:0 18px 14px;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5}
+.dm{background:rgba(47,122,88,.18);border:1px solid rgba(73,163,119,.32)}
+.linkbox{background:rgba(217,164,65,.13);border:1px solid rgba(217,164,65,.35)}
+
+.game-frame{position:relative;border-radius:18px;overflow:hidden;background:#0b1510;border:1px solid rgba(24,35,28,.25);margin:0 0 18px;box-shadow:0 20px 45px rgba(24,35,28,.2)}
+.game-frame img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.8);background:rgba(18,34,25,.86);color:#f3e8d0;font-family:var(--mono);font-size:12px;font-weight:600;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:.18s ease}
+.pin:hover,.pin.selected{background:var(--amber);color:#1a1307;border-color:#fff;transform:translate(-50%,-50%) scale(1.1)}
+.pin.active{box-shadow:0 0 0 5px rgba(217,164,65,.45),0 4px 16px rgba(0,0,0,.4)}
+.pin.selected::after{content:"✓";position:absolute;right:-8px;top:-9px;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--green-2);font-size:12px;display:grid;place-items:center;border:1px solid #ddd}
+.proof-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#667266}
+.proof-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:9px;border:1px solid rgba(31,91,67,.35);background:rgba(31,91,67,.1);color:#15543a;font-family:var(--sans);font-size:13px;text-transform:none;letter-spacing:0;font-weight:600}
+.proof-chip button{appearance:none;border:0;background:transparent;color:#15543a;font:700 17px/1 var(--sans);cursor:pointer;padding:0 2px}
+.proof-empty{color:#667266;font-family:var(--sans);font-size:13px;text-transform:none;letter-spacing:0}
+.selected-line{font-size:13px;font-family:var(--mono);color:#667266;margin:0 0 6px}
+
+.ref-card{background:#0d1b14;color:var(--cream);border:1px solid rgba(243,232,208,.2);border-radius:14px;padding:16px 18px;margin:0 0 18px}
+.ref-head{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+.ref-note{font-size:14.5px;line-height:1.5;color:#d9d2bf;margin:0 0 10px}
+.ref-list{margin:0;padding-left:20px;font-size:14.5px;line-height:1.5;color:#e7dcc5}
+.ref-list li{margin-bottom:5px}
+
+.inspect-sheet{position:fixed;left:50%;bottom:18px;z-index:80;width:min(720px,calc(100vw - 24px));background:linear-gradient(180deg,#143425,#07110b);border:1px solid rgba(217,164,65,.7);border-radius:18px;padding:20px 22px;box-shadow:0 30px 80px rgba(0,0,0,.7);color:var(--cream);animation:sheetIn .18s ease}
+.inspect-sheet[hidden]{display:none}
+@keyframes sheetIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.sheet-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.sheet-close{appearance:none;border:1px solid rgba(243,232,208,.25);background:transparent;color:var(--cream);border-radius:8px;padding:6px 10px;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.inspect-sheet h3{font-size:26px;margin:0 0 8px}
+.inspect-sheet p{font-size:16px;line-height:1.5;color:#d7d0be;margin:0 0 16px}
+.sheet-actions{display:flex;flex-wrap:wrap;gap:10px}
+.proof-feedback{margin:8px 0 14px;padding-left:20px;font-size:14px;line-height:1.5;color:#d7d0be}
+.proof-feedback li{margin-bottom:5px}
+
+.art-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(24,35,28,.2);background:#0b1510}
+.art-wrap img{display:block;width:100%;height:auto}
+.img-tag{position:absolute;bottom:12px;background:rgba(8,17,12,.86);color:#f3e8d0;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.08em;padding:6px 9px;border-radius:6px;text-transform:uppercase;border:1px solid rgba(243,232,208,.2)}
+.img-tag.left{left:12px}.img-tag.right{right:12px}
+.compare-list{display:grid;gap:10px;margin:16px 0}
+.compare-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 16px;border:1px solid rgba(24,35,28,.16);border-radius:12px;background:rgba(255,255,255,.38)}
+.compare-item small{display:block;color:#687468;font-size:12px;margin-top:2px}
+.seg{display:flex;gap:6px}
+.seg button{border:1px solid rgba(24,35,28,.25);background:rgba(255,255,255,.4);border-radius:8px;padding:8px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;cursor:pointer;color:#1b271f}
+.seg button.active{background:var(--green-2);border-color:var(--green-2);color:#f7eedb}
+
+.loom-panel{background:#0b1912;border:1px solid rgba(243,232,208,.16);border-radius:18px;padding:20px;margin:16px 0 18px;color:var(--cream)}
+.loom{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:380px;margin:8px auto 14px}
+.loom-tile{aspect-ratio:1;border-radius:14px;font-size:32px;display:grid;place-items:center;cursor:pointer;border:1px solid rgba(243,232,208,.2);transition:transform .12s,filter .12s,background .12s;color:#f3e8d0;background:#12251b}
+.loom-tile:hover{transform:scale(1.03)}
+.loom .g{background:#16402d}.loom .cream{background:#3b3220}.loom .char{background:#1c2722}.loom .sage{background:#1d3a2f}.loom .gold{background:#403117}.loom .rust{background:#3e261d}
+.loom-tile.flash{filter:brightness(1.15);background:var(--amber);color:#1a1307;box-shadow:0 0 0 4px rgba(217,164,65,.35),0 0 28px rgba(217,164,65,.5);transform:scale(1.06)}
+.loom-tile.hit{filter:brightness(1.4)}
+.loom.locked .loom-tile{pointer-events:none;opacity:.7}
+.loom-status{text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--amber-2);min-height:22px}
+.loom-caption{text-align:center;font-size:12px;color:var(--muted);margin-bottom:0}
+.loom-proof{display:flex;justify-content:center;margin:16px 0 4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.convo{background:rgba(31,91,67,.08);border-left:3px solid var(--green-2);border-radius:0 12px 12px 0;padding:14px 16px;margin:0 0 16px;font-size:15px;line-height:1.6;color:#e7dcc5}
+.convo p{margin:0 0 10px}
+.convo p:last-child{margin-bottom:0}
+
+.fieldset{border:1px solid rgba(24,35,28,.18);border-radius:14px;padding:14px 16px 10px;margin:0 0 14px;background:rgba(255,255,255,.32)}
+.fieldset legend{padding:0 8px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--green-2)}
+.fieldset .opt{padding:9px 10px}
+
+.end-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:6px;border:1px solid rgba(217,164,65,.5);background:rgba(217,164,65,.12);color:var(--amber-2);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.gallery-item{padding:12px 14px;border:1px solid rgba(243,232,208,.14);border-radius:10px;background:rgba(243,232,208,.035);font-size:12.5px;color:var(--muted);line-height:1.35}
+.gallery-item.found{border-color:rgba(73,163,119,.5);background:rgba(47,122,88,.14);color:var(--cream)}
+.gallery-item span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:3px}
+.result-actions{border-top:1px solid rgba(243,232,208,.15);margin-top:26px;padding-top:22px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--cream);color:#142018;padding:11px 16px;border-radius:8px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;opacity:0;pointer-events:none;transition:.2s;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.print-card{display:none}
+
+.glossary{position:fixed;inset:0;z-index:90;background:rgba(3,8,5,.78);display:grid;place-items:center;padding:18px}
+.glossary[hidden]{display:none}
+.glossary-card{width:min(640px,100%);max-height:86vh;overflow:auto;background:linear-gradient(180deg,#143425,#07110b);border:1px solid rgba(217,164,65,.55);border-radius:18px;padding:22px;box-shadow:0 40px 100px rgba(0,0,0,.75)}
+.glossary-card h3{font-size:26px;margin:0 0 14px}
+.glossary-card dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:8px 14px;font-size:14.5px;line-height:1.5}
+.glossary-card dt{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--amber);padding-top:3px}
+.glossary-card dd{margin:0;color:#d9d2bf}
+
+@media(max-width:900px){.intro-grid{grid-template-columns:1fr}.intro-visual{max-width:540px;justify-self:start;margin-top:8px;position:static}.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+  .casebar{align-items:flex-start;flex-direction:column;gap:10px;padding:11px 15px}
+  .case-meta{width:100%;justify-content:space-between;gap:8px}
+  .case-label{display:none}
+  .chips{justify-content:flex-start}
+  .brand strong{font-size:16px}
+  .brand small{display:none}
+  .stage{padding:16px 11px 60px}
+  .scene,.paper{border-radius:18px;padding:22px 18px}
+  .intro{padding:0}
+  .intro-grid{padding:20px 18px 24px}
+  .hero-title{font-size:clamp(46px,15vw,66px)}
+  .photo-frame{transform:none}
+  .cast-item{grid-template-columns:1fr;gap:4px}
+  .gallery{grid-template-columns:1fr 1fr}
+  .compare-item{grid-template-columns:1fr}
+  .seg{justify-content:flex-start}
+  .choice{padding:16px 16px 16px 58px}
+  .choice::before{left:14px}
+  .pin{width:32px;height:32px;font-size:10.5px}
+  .social{border-radius:18px}
+  .comment{flex-direction:column;gap:2px}
+  .inspect-sheet{padding:18px 18px}
+  .inspect-sheet h3{font-size:22px}
+  .glossary-card dl{grid-template-columns:1fr;gap:2px 0}
+  .glossary-card dd{margin-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.loom-tile{transition:none}}
+@media print{
+  @page{size:A4;margin:16mm}
+  html,body{background:#fff!important;margin:0;padding:0}
+  body > :not(#printCard){display:none!important}
+  #printCard{display:block!important;position:static!important;width:auto!important;padding:0;margin:0}
+  .print-card .pc{position:relative;border:2px solid #173d2c;padding:24px;color:#111;font-family:Georgia,serif;overflow:hidden}
+  .print-card .pc::before{content:"";position:absolute;left:0;top:0;right:0;height:8px;background:#d9a441}
+  .pc .pc-head{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#1f5b43;margin-bottom:10px}
+  .pc h1{font-size:27px;margin:0 0 6px}
+  .pc .sub{font-family:ui-sans-serif,system-ui,sans-serif;color:#555;font-size:12px;margin-bottom:18px}
+  .pc table{width:100%;border-collapse:collapse;margin:12px 0;font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px}
+  .pc th,.pc td{border:1px solid #999;padding:7px 8px;text-align:left;vertical-align:top}
+  .pc th{background:#eef4ef}
+  .pc .note{font-size:12px;line-height:1.4}
+  .pc .code{font-family:ui-monospace,monospace;font-size:10px;word-break:break-all;border-top:1px dashed #999;margin-top:14px;padding-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="casebar">
+  <div class="brand">
+    <span class="brand-num">07</span>
+    <div><strong>Sample 07</strong><small>The Midnight Reissue</small></div>
+  </div>
+  <div class="case-meta">
+    <span class="case-label">Case file · Friday 21:17</span>
+    <div id="chips" class="chips" aria-label="Story fragments"></div>
+    <button class="notes-btn" id="notesBtn" type="button">Case notes</button>
+  </div>
+</header>
+<main id="app" class="stage"></main>
+<div id="toast" class="toast" role="status"></div>
+<div id="printCard" class="print-card"></div>
+
+<div class="glossary" id="glossary" hidden role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
+  <div class="glossary-card">
+    <div class="sheet-top"><span class="sheet-kicker">Case notes</span><button class="sheet-close" id="glossaryClose" type="button">Close</button></div>
+    <h3 id="glossaryTitle">Words you may need</h3>
+    <dl>
+      <dt>Sample</dt><dd>a test garment made before a collection is sold.</dd>
+      <dt>Pattern cutter</dt><dd>a person who makes the shapes used to cut fabric for clothes.</dd>
+      <dt>Weave / woven</dt><dd>make cloth by crossing threads over and under each other.</dd>
+      <dt>Lining</dt><dd>the cloth inside a jacket.</dd>
+      <dt>Heritage</dt><dd>traditions and skills passed down through a family or community.</dd>
+      <dt>Credit</dt><dd>publicly naming someone’s contribution.</dd>
+      <dt>Consent</dt><dd>agreement or permission.</dd>
+      <dt>Licence</dt><dd>legal permission to use something under agreed conditions.</dd>
+      <dt>Settlement</dt><dd>an agreement that ends a legal dispute.</dd>
+      <dt>Archive</dt><dd>a collection kept to preserve its history.</dd>
+      <dt>Reissue</dt><dd>a new release of an older design.</dd>
+      <dt>Acquisition fee</dt><dd>money a museum pays to buy an object.</dd>
+    </dl>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "sample07-student-v5";
+const IMG = {
+  hero: "assets/img/sample07-hero.png",
+  inspect: "assets/img/sample07-inspect.png",
+  compare: "assets/img/compare-original-vs-copy.png",
+  market: "assets/img/night-market.png",
+  copy: "assets/img/sample07-copy.png"
+};
+const AUDIO = {
+  jo: "audio/jo-voicemail.mp3",
+  mara: "audio/mara-intercom.mp3",
+  priya: "audio/priya-note.mp3"
+};
+
+const TRANSCRIPTS = {
+  jo: `Hi Nia, it's Jo. I had to leave early — sorry. Listen. That jacket you took from the rag bin for four pounds — don't put it back out.
+
+I used to work for Mara Voss. I was her assistant at her studio on Weaver Lane, so listen carefully.
+
+The jacket is Sample 07, from Mara's last show in 2006. Mara made seven samples. That year, Kopy — the big fast-fashion chain — copied her whole collection. Mara sold six samples to pay her lawyers. Sample 07 is the only one she kept. It came in the bag from her studio clear-out last week.
+
+The green-and-cream check copies a pattern her grandmother wove. The little star inside the lining is her family's mark. It is her heritage, not Kopy's.
+
+Tonight Kopy is launching a “Voss Revival” at midnight — cheap copies of Mara's old designs. There's already a teaser online. If you post your photo, they'll see the check and the star, and they'll copy them better. If you keep it quiet, nobody knows the jacket still exists.
+
+I can't tell you what to do. But if you want my advice, go to the old studio. I keep a key to the street door in the till. I can't go myself — Mara won't answer my calls. Use the key, go up the stairs, and talk to Mara on the intercom. Then take the jacket to Tess at the night market, stall nine. Tess was Mara's pattern cutter. She can get a message to Mara.
+
+And Nia — be careful who offers you money. Kopy will pay for what they want.`,
+  mara: `This is Mara Voss.
+
+Yes, Jo left me a message. So you're the one who found Sample 07. I'm not opening the door. I don't look at that jacket.
+
+Twenty years ago, Kopy copied my collection, and everyone said I should be grateful — at least they were looking at us. Now they're doing it again. Kopy copies whatever they see. The star is my grandmother's pattern. It's not for sale. I won't sell it, and I won't sell the story either.
+
+Take the jacket to Tess at the night market, stall nine. She'll know what to do.
+
+And you — you didn't post it. Thank you. Keep it quiet a little longer.`,
+  priya: `Hi Nia, Priya from Kopy. Wow — sharp eyes. Listen, we don't want a fight. Come to the pop-up at the old station before midnight. Bring the jacket. If it's the real Sample 07, we'll pay you four hundred pounds and put your name on the finder's card. We'll show it beside the revival — the original and the new one, side by side. People love that.
+
+Mara Voss hasn't shown her face in twenty years. She won't come to the launch. You did the work; you should get something for it. A little credit for you, a big night for us.
+
+Be practical. See you before twelve.`
+};
+
+const C1 = [
+  {q:"Why does Jo tell Nia not to put the jacket back out?",options:[{v:"A",t:"Because the jacket is dirty and cannot be sold."},{v:"B",t:"Because it is the last sample Mara kept, and Jo knows it is important."},{v:"C",t:"Because Kopy is coming to the shop."}],answer:"B",why:"Jo says Sample 07 is the one Mara kept after selling the other six."},
+  {q:"What happened after Kopy copied Mara’s collection in 2006?",options:[{v:"A",t:"Mara sold six samples to pay her lawyers and left fashion."},{v:"B",t:"Mara sold her studio to Kopy and became a designer there."},{v:"C",t:"Mara started a new charity shop."}],answer:"A",why:"Jo says Mara sold six samples to pay her lawyers."},
+  {q:"Why does Jo tell Nia about the key in the till?",options:[{v:"A",t:"Because she wants Nia to sell the till."},{v:"B",t:"Because she wants Nia to open Kopy’s pop-up."},{v:"C",t:"Because Jo used to work at the studio and wants Nia to go inside and speak to Mara."}],answer:"C",why:"Jo says she was Mara’s assistant, and the key opens the street door of the old studio."},
+  {q:"Who is Tess?",options:[{v:"A",t:"A journalist who writes about fashion."},{v:"B",t:"Mara’s old pattern cutter, who works at the night market."},{v:"C",t:"Kopy’s manager."}],answer:"B",why:"Jo says Tess was Mara’s pattern cutter and she can get a message to Mara."},
+  {q:"What does Jo say can happen if Nia posts the photo?",options:[{v:"A",t:"Kopy can see the check and the star and copy them better."},{v:"B",t:"The jacket can get dirty."},{v:"C",t:"Tess can refuse to help."}],answer:"A",why:"Jo warns that a public photo gives Kopy the last details."}
+];
+
+const V1 = [
+  {q:"The jacket was ___ for £4 at the charity shop — bought second-hand, not new.",options:[{v:"A",t:"mainstream"},{v:"B",t:"thrifted"},{v:"C",t:"replicated"}],answer:"B",why:"Thrifted means bought second-hand."},
+  {q:"Jo says the star is part of Mara’s ___: traditions and skills passed down in a family.",options:[{v:"A",t:"income"},{v:"B",t:"replica"},{v:"C",t:"heritage"}],answer:"C",why:"Heritage means traditions and skills passed down in a family or community."},
+  {q:"Kopy’s jacket is a ___: a close copy of Mara’s design.",options:[{v:"A",t:"replica"},{v:"B",t:"reissue"},{v:"C",t:"label"}],answer:"A",why:"A replica is a close copy."},
+  {q:"Critics call the revival a ___: a copy that takes someone’s design without permission or credit.",options:[{v:"A",t:"reissue"},{v:"B",t:"rip-off"},{v:"C",t:"pastime"}],answer:"B",why:"A rip-off copies someone’s work without permission or credit."},
+  {q:"A ___ is a new release of an older design.",options:[{v:"A",t:"replica"},{v:"B",t:"rip-off"},{v:"C",t:"reissue"}],answer:"C",why:"A reissue is a new release of an older design."},
+  {q:"The label gives ___ to the original designer: it names them publicly.",options:[{v:"A",t:"credit"},{v:"B",t:"price"},{v:"C",t:"receipt"}],answer:"A",why:"Giving credit means publicly naming someone’s contribution."},
+  {q:"The design is now ___: it is sold and seen everywhere.",options:[{v:"A",t:"sacred"},{v:"B",t:"frugal"},{v:"C",t:"mainstream"}],answer:"C",why:"Mainstream means accepted and popular with most people."},
+  {q:"The designer ___ Kopy of copying her pattern.",options:[{v:"A",t:"denied"},{v:"B",t:"accused"},{v:"C",t:"apologised"}],answer:"B",why:"Accuse somebody of doing something."}
+];
+
+const C2H = [
+  {q:"What does @kopy.official publicly ask Nia to do?",options:[{v:"A",t:"Delete the post."},{v:"B",t:"DM them so they can “make it right”."},{v:"C",t:"Send the jacket to the night market."}],answer:"B",why:"The comment asks Nia to contact them privately."},
+  {q:"What does @thread.archive claim?",options:[{v:"A",t:"The star is a Kopy trademark."},{v:"B",t:"Tess Okafor cut the 2006 samples, and her mother taught the star weave to the Voss family."},{v:"C",t:"The jacket was made last year."}],answer:"B",why:"The comment states Tess Okafor’s claim. It is a claim, not yet proof."},
+  {q:"What does @anon_archive suggest about the star?",options:[{v:"A",t:"It belongs to the person who created it, not to Nia."},{v:"B",t:"It has no meaning."},{v:"C",t:"It is a Kopy design."}],answer:"A",why:"“That star isn’t yours to give away” points to someone else’s ownership."},
+  {q:"What does Elias offer, and what does he say he can explain?",options:[{v:"A",t:"£400 and the meaning of the star."},{v:"B",t:"£4 and the history of the charity shop."},{v:"C",t:"A job and the meaning of the label."}],answer:"A",why:"His DM offers £400 cash and the 2006 show programme."},
+  {q:"What does Kopy’s link invite Nia to do?",options:[{v:"A",t:"Return the jacket to Mara."},{v:"B",t:"Compare the original with the Kopy Revival and spot the difference."},{v:"C",t:"Report the post as misleading."}],answer:"B",why:"The link is a comparison page for the launch."}
+];
+
+const C2Q = [
+  {q:"Why does Mara say she won’t open the door?",options:[{v:"A",t:"She is afraid of Kopy."},{v:"B",t:"She does not want to look at the jacket or engage with it again."},{v:"C",t:"She thinks Nia is a journalist."}],answer:"B",why:"She says: “I’m not opening the door. I don’t look at that jacket.”"},
+  {q:"How does Mara describe Kopy’s behaviour?",options:[{v:"A",t:"They copy whatever they see."},{v:"B",t:"They have stopped copying."},{v:"C",t:"They asked for permission."}],answer:"A",why:"Mara says Kopy copies whatever they see."},
+  {q:"Where does Mara tell Nia to take the jacket, and who should she see?",options:[{v:"A",t:"The old studio, Jo."},{v:"B",t:"The night market, Tess at stall nine."},{v:"C",t:"The Kopy pop-up, Priya."}],answer:"B",why:"Mara repeats Jo’s instruction."},
+  {q:"What does Mara thank Nia for?",options:[{v:"A",t:"Not posting it."},{v:"B",t:"Finding the key."},{v:"C",t:"Buying the jacket."}],answer:"A",why:"Mara says: “You didn’t post it. Thank you.”"}
+];
+
+const G1_DETAILS = [
+  {id:"label",name:"Blank cream sample tab",note:"A blank woven tab where the brand label was cut out. A sample often has this tab instead of a shop label. It is one of the clues.",kind:"real",top:25,left:49},
+  {id:"star",name:"Star-pattern lining",note:"Small cream stars in the lining. Jo says this is the Voss family mark.",kind:"real",top:31,left:44},
+  {id:"chain",name:"Real silver chain",note:"This chain is real metal. It sits on top of the cloth and makes a shadow. A printed chain cannot do that.",kind:"real",top:45,left:63},
+  {id:"weave",name:"Woven check",note:"Look closely: you can see the threads. The check is woven wool, not printed.",kind:"real",top:57,left:29},
+  {id:"sleeves",name:"Black leather sleeves",note:"Many normal jackets have black leather sleeves. This is not proof of the maker.",kind:"decoy",top:45,left:14},
+  {id:"buttons",name:"Black buttons",note:"These are normal black buttons. They do not prove who made the jacket.",kind:"decoy",top:58,left:52}
+];
+
+const G2H_DETAILS = [
+  {id:"check",name:"Check pattern",answer:"different",note:"Left is woven wool. Right is a flat print."},
+  {id:"chain",name:"Chain",answer:"different",note:"Left is a real chain. Right is printed on the cloth."},
+  {id:"lining",name:"Lining",answer:"different",note:"Left has woven cream stars. Right is plain charcoal."},
+  {id:"label",name:"Label",answer:"different",note:"Left has a cream woven sample tab. Right has a stiff white tag."},
+  {id:"sleeves",name:"Leather sleeves",answer:"same",note:"Both have black leather sleeves."},
+  {id:"collar",name:"Collar shape",answer:"same",note:"Both have the same pointed collar."},
+  {id:"buttons",name:"Buttons",answer:"same",note:"Both have black front buttons."},
+  {id:"pockets",name:"Pockets",answer:"same",note:"Both have the same slanted pockets."}
+];
+
+const LOOM_TILES = [
+  {sym:"●",cls:"g",name:"green circle"},{sym:"▲",cls:"cream",name:"cream triangle"},{sym:"■",cls:"char",name:"charcoal square"},
+  {sym:"◆",cls:"sage",name:"sage diamond"},{sym:"✦",cls:"gold",name:"gold star"},{sym:"✚",cls:"g",name:"green cross"},
+  {sym:"◐",cls:"cream",name:"cream half-circle"},{sym:"☾",cls:"char",name:"charcoal moon"},{sym:"✕",cls:"rust",name:"rust cross"}
+];
+const LOOM_SEQS = [[0,4,1,4],[0,4,2,4,6],[0,4,8,4,2,6]];
+
+const CREDIT_OPTIONS = {
+  credit: [
+    {id:"A",label:"Designed by Mara Voss."},
+    {id:"B",label:"Designed by Mara Voss. Pattern cutting by Tess Okafor. Star weave taught by the Okafor family, with permission."},
+    {id:"C",label:"Designed by Kopy Studio."}
+  ],
+  star: [
+    {id:"A",label:"The original star lining stays in the museum archive. The fifty new jackets have plain linings."},
+    {id:"B",label:"The star is licensed to Kopy for the revival."},
+    {id:"C",label:"The star is reprinted in neon pink."}
+  ],
+  release: [
+    {id:"A",label:"Small numbered reissue — 50 pieces, both names."},
+    {id:"B",label:"Mass-market drop in every Kopy store."},
+    {id:"C",label:"No public access; private collection only."}
+  ]
+};
+
+const ENDING_ORDER = ["E1","E2","E3","E4","E5","E6","E7","E8","E9","E10"];
+const ENDING_META = {
+  E1:{num:1,title:"The Payday",note:"You took the money and the jacket left."},
+  E2:{num:2,title:"The Receipt",note:"You posted with evidence people can check."},
+  E3:{num:3,title:"The Rumour",note:"You posted without evidence."},
+  E4:{num:4,title:"The Clean Credit",note:"You gave the jacket to Mara alone. The credit is incomplete."},
+  E5:{num:5,title:"Wrong Door",note:"You gave the jacket back without understanding the star."},
+  E6:{num:6,title:"Runway Crash",note:"You made the jacket the story."},
+  E7:{num:7,title:"The Common Thread",note:"You proposed a shared archive that names both families and limits the star."},
+  E8:{num:8,title:"Almost Credited",note:"The museum could not accept the label."},
+  E9:{num:9,title:"The Collector’s Archive",note:"You left the jacket with Elias. It survives, privately."},
+  E10:{num:10,title:"The Fine Print",note:"You got the names added, and Kopy still makes thousands of copies."}
+};
+
+let state;
+let renderToken = 0;
+let toastTimer = null;
+let storageFailed = false;
+
+function defaultState(){
+  return {v:5,name:"",node:"P1",started:false,replay:false,
+    tokens:{label:null,evidence:null,pattern:null,money:null},
+    evidenceSource:null,jacketHolder:"nia",posted:null,
+    tessClaim:false,museum:false,finalScene:null,
+    f3:{askedStar:false,askedMuseum:false},
+    route:{d1:null,d3:null},games:{},credit:null,quiz:{},
+    endingGallery:[],lastEnding:null};
+}
+function isObj(x){ return x && typeof x==="object" && !Array.isArray(x); }
+function validQuizEntry(x){
+  return isObj(x) && typeof x.score==="number" && typeof x.total==="number" &&
+    Array.isArray(x.answers) && Array.isArray(x.flags) &&
+    x.answers.length===x.total && x.flags.length===x.total;
+}
+function cleanGames(g){
+  const out = {};
+  if(!isObj(g)) return out;
+  if(isObj(g.g1) && typeof g.g1.pass==="boolean" && Array.isArray(g.g1.selected)) out.g1=g.g1;
+  if(isObj(g.g2h) && typeof g.g2h.pass==="boolean" && typeof g.g2h.correctDiff==="number" && typeof g.g2h.wrongDiff==="number") out.g2h=g.g2h;
+  if(isObj(g.g2q) && typeof g.g2q.pass==="boolean" && typeof g.g2q.roundsWon==="number") out.g2q=g.g2q;
+  if(isObj(g.g3) && typeof g.g3.pass==="boolean" && Array.isArray(g.g3.reasons)) out.g3=g.g3;
+  return out;
+}
+function normalize(s){
+  const d = defaultState();
+  if(!isObj(s) || s.v!==5) return d;
+  d.name = typeof s.name==="string" ? s.name.slice(0,50) : "";
+  d.node = (typeof s.node==="string" && Object.prototype.hasOwnProperty.call(NODES,s.node)) ? s.node : "P1";
+  d.started = !!s.started;
+  d.replay = !!s.replay;
+  const t = isObj(s.tokens) ? s.tokens : {};
+  ["label","evidence","pattern"].forEach(k=>{ d.tokens[k] = t[k]===true ? true : t[k]===false ? false : null; });
+  d.tokens.money = (t.money==="kopy"||t.money==="elias") ? t.money : null;
+  d.evidenceSource = (s.evidenceSource==="comparison"||s.evidenceSource==="newspaper") ? s.evidenceSource : null;
+  d.jacketHolder = ["nia","kopy","elias","mara","museum"].includes(s.jacketHolder) ? s.jacketHolder : "nia";
+  d.posted = s.posted===true ? true : s.posted===false ? false : null;
+  d.tessClaim = s.tessClaim===true;
+  d.museum = s.museum===true;
+  d.finalScene = ["kopy","elias","tess","museum"].includes(s.finalScene) ? s.finalScene : null;
+  d.f3 = {askedStar: !!(isObj(s.f3)&&s.f3.askedStar), askedMuseum: !!(isObj(s.f3)&&s.f3.askedMuseum)};
+  d.route = {
+    d1: isObj(s.route) && (s.route.d1==="post"||s.route.d1==="quiet") ? s.route.d1 : null,
+    d3: isObj(s.route) && typeof s.route.d3==="string" ? s.route.d3 : null
+  };
+  d.games = cleanGames(s.games);
+  d.credit = isObj(s.credit) ? s.credit : null;
+  d.quiz = {};
+  if(isObj(s.quiz)){
+    Object.keys(s.quiz).forEach(k=>{ if(validQuizEntry(s.quiz[k])) d.quiz[k] = s.quiz[k]; });
+  }
+  d.endingGallery = Array.isArray(s.endingGallery) ? s.endingGallery.filter(k=>ENDING_ORDER.includes(k)) : [];
+  d.lastEnding = (typeof s.lastEnding==="string" && ENDING_ORDER.includes(s.lastEnding)) ? s.lastEnding : null;
+  return d;
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultState();
+    return normalize(JSON.parse(raw));
+  }catch(e){ return defaultState(); }
+}
+function save(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
+  catch(e){
+    if(!storageFailed){ storageFailed=true; setTimeout(()=>toast("Progress could not be saved in this browser."),0); }
+    return false;
+  }
+}
+function esc(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function h(html){ const t=document.createElement("template"); t.innerHTML=html.trim(); return t.content.firstElementChild; }
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function prefersReduced(){ return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2600); }
+function paragraphs(t){ return t.split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join(""); }
+function transcriptBlock(t){ return `<details class="transcript"><summary>Show transcript</summary><div class="tp">${paragraphs(t)}</div></details>`; }
+function audioView(key,label){
+  return `<div class="audio-box"><div class="audio-head"><span class="audio-ico">▶</span><div><strong>${esc(label)}</strong><small>Tap play · one voice</small></div></div><audio controls preload="metadata" src="${AUDIO[key]}"></audio></div>`;
+}
+function choiceBtn(id,title,sub){ return `<button class="choice" id="${id}" type="button"><strong>${title}</strong><span>${sub}</span></button>`; }
+function pill(txt,cls=""){ return `<span class="pill ${cls}">${esc(txt)}</span>`; }
+function evidenceLabel(){
+  if(state.tokens.evidence!==true) return "None publishable";
+  return state.evidenceSource==="newspaper" ? "2006 newspaper clipping" : "Side-by-side comparison";
+}
+function holderLabel(){
+  const h=state.jacketHolder;
+  return h==="kopy" ? "Sold to Kopy" : h==="elias" ? "Sold to Elias" : h==="mara" ? "With Mara" : h==="museum" ? "At the museum" : "Still with you";
+}
+function statusPills(){
+  const t=state.tokens;
+  return `<div class="pill-row">
+    ${pill(state.posted===true?"Photo: posted":state.posted===false?"Photo: kept quiet":"Photo: not posted",state.posted===true?"yes":"")}
+    ${pill(t.label===true?"Sample tab: secured":t.label===false?"Sample tab: missed":"Sample tab: not checked",t.label===true?"yes":t.label===false?"no":"")}
+    ${pill(t.pattern===true?"Star: understood":t.pattern===false?"Star: missed":"Star: not checked",t.pattern===true?"yes":t.pattern===false?"no":"")}
+    ${pill(`Proof: ${evidenceLabel().toLowerCase()}`,t.evidence===true?"yes":"no")}
+    ${pill(state.tessClaim?"Tess’s claim: known":"Tess’s claim: not known",state.tessClaim?"yes":"no")}
+    ${pill(state.museum?"Museum offer: heard":"Museum offer: not heard",state.museum?"yes":"no")}
+    ${pill(`Jacket: ${holderLabel()}`,state.jacketHolder==="nia"?"yes":"no")}
+  </div>`;
+}
+function updateChips(){
+  const t=state.tokens;
+  const chip=(label,on,cls="")=>`<span class="chip ${on?"on":cls}">${label}</span>`;
+  const holder = state.jacketHolder==="kopy"?"Sold":state.jacketHolder==="elias"?"Sold":state.jacketHolder==="mara"?"With Mara":state.jacketHolder==="museum"?"Museum":"Jacket";
+  document.getElementById("chips").innerHTML =
+    chip("Label",t.label===true,t.label===false?"sold":"") +
+    chip("Star",t.pattern===true,t.pattern===false?"sold":"") +
+    chip("Proof",t.evidence===true,t.evidence===false?"sold":"") +
+    `<span class="chip ${state.jacketHolder==="nia"?"on":"sold"}">${holder}</span>`;
+}
+function enterEffects(node){
+  if(node==="H1") state.tessClaim = true;
+  if(node==="H4E"){ state.tokens.pattern = true; state.tessClaim = true; }
+  if(node==="Q2A"){ state.tokens.evidence = true; state.evidenceSource = "newspaper"; }
+  if(node==="F1") state.finalScene = "kopy";
+  if(node==="F2") state.finalScene = "elias";
+  if(node==="F3") state.finalScene = "tess";
+  if(node==="G3") state.finalScene = "museum";
+  if(/^E([1-9]|10)$/.test(node)){
+    state.lastEnding = node;
+    if(!state.endingGallery.includes(node)) state.endingGallery.push(node);
+  }
+}
+function go(node){
+  if(!Object.prototype.hasOwnProperty.call(NODES,node)){ toast("That page is missing."); return; }
+  enterEffects(node);
+  state.node = node;
+  save(); render();
+}
+function render(){
+  renderToken++;
+  const node = Object.prototype.hasOwnProperty.call(NODES,state.node) ? state.node : "P1";
+  const view = NODES[node]();
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  app.appendChild(view);
+  updateChips();
+  const heading = app.querySelector("h1,h2");
+  if(heading){ heading.setAttribute("tabindex","-1"); heading.focus({preventScroll:true}); }
+  if(!prefersReduced()) window.scrollTo({top:0,behavior:"smooth"});
+  else window.scrollTo(0,0);
+}
+
+function quizView(cfg){
+  const existing = state.quiz[cfg.id];
+  if(existing) return quizResult(cfg,existing);
+  const qs = cfg.questions.map((q,i)=>`<li class="q" role="group" aria-labelledby="${cfg.id}-q${i}"><p class="qtext" id="${cfg.id}-q${i}">${i+1}. ${esc(q.q)}</p>${q.options.map(o=>`<label class="opt"><input type="radio" name="${cfg.id}-q${i}" value="${o.v}"><span>${esc(o.t)}</span></label>`).join("")}</li>`).join("");
+  const el = h(`<section class="sheet paper">
+    <div class="sheet-meta"><span>Archive task</span><span>Ref ${cfg.id.toUpperCase()}</span></div>
+    <p class="kicker">${cfg.kicker}</p>
+    <h2>${cfg.title}</h2>
+    ${cfg.introHtml||""}
+    ${cfg.audio?audioView(cfg.audio.key,cfg.audio.label):""}
+    ${cfg.transcript?transcriptBlock(cfg.transcript):""}
+    <ol class="quiz-list">${qs}</ol>
+    <div class="actions"><button class="btn primary" id="checkQuiz" type="button">Check answers</button></div>
+  </section>`);
+  el.querySelector("#checkQuiz").addEventListener("click",()=>{
+    const answers = cfg.questions.map((q,i)=>{ const inp=el.querySelector(`input[name="${cfg.id}-q${i}"]:checked`); return inp?inp.value:null; });
+    if(answers.some(a=>a===null)){ toast("Answer every question first."); return; }
+    const flags = answers.map((a,i)=>a===cfg.questions[i].answer);
+    state.quiz[cfg.id] = {score:flags.filter(Boolean).length,total:cfg.questions.length,answers,flags};
+    save(); render();
+  });
+  return el;
+}
+function quizResult(cfg,res){
+  const review = cfg.questions.map((q,i)=>{
+    const chosen = q.options.find(o=>o.v===res.answers[i]);
+    const correct = q.options.find(o=>o.v===q.answer);
+    return `<li class="q ${res.flags[i]?"ok":"bad"}" role="group" aria-label="Question ${i+1} result"><p class="qtext">${i+1}. ${esc(q.q)}</p><p class="your">Your answer: <strong>${esc(chosen?chosen.t:"—")}</strong></p>${res.flags[i]?"":`<p class="correct">Correct: <strong>${esc(correct.t)}</strong></p>`}<p class="why">${esc(q.why)}</p></li>`;
+  }).join("");
+  const el = h(`<section class="sheet paper">
+    <div class="sheet-meta"><span>Checked</span><span>Ref ${cfg.id.toUpperCase()}</span></div>
+    <p class="kicker">${cfg.kicker} · checked</p>
+    <h2>${cfg.title}</h2>
+    ${cfg.introHtml||""}
+    ${cfg.audio?audioView(cfg.audio.key,cfg.audio.label):""}
+    ${cfg.transcript?transcriptBlock(cfg.transcript):""}
+    <div class="scoreline">${res.score} / ${res.total} correct</div>
+    <ol class="quiz-list review">${review}</ol>
+    <div class="actions">
+      <button class="btn" id="retryQuiz" type="button">Try again</button>
+      <button class="btn primary" id="nextQuiz" type="button">Continue</button>
+    </div>
+  </section>`);
+  el.querySelector("#retryQuiz").addEventListener("click",()=>{ delete state.quiz[cfg.id]; save(); render(); });
+  el.querySelector("#nextQuiz").addEventListener("click",()=>go(cfg.next));
+  return el;
+}
+
+function P1(){
+  const el = h(`<section class="scene intro">
+    <div class="intro-grid">
+      <div class="intro-copy">
+        <p class="kicker">Case file 07 · A midnight archive mystery</p>
+        <h1 class="hero-title">Sample 07<span>The Midnight Reissue</span></h1>
+        <div class="cast">
+          <div class="cast-item"><strong>Mara Voss</strong><p>A famous designer from the 1990s and 2000s. Jo used to work for her. Jo says the green-and-cream check copies a pattern Mara’s grandmother wove, and the small star in the lining is the Voss family mark. In 2006, Kopy copied her collection. Mara left fashion.</p></div>
+          <div class="cast-item"><strong>Kopy</strong><p>A huge fast-fashion company with shops in every city. It is famous for copying designers’ ideas cheaply and quickly. Kopy says it now has a licence for the Voss collection. Tonight at midnight, it launches the “Voss Revival” at the old station. Kopy is offering £400 for a verified Voss sample.</p></div>
+          <div class="cast-item"><strong>Sample 07</strong><p>One of seven test jackets from Mara’s last show in 2006. Six were sold to pay lawyers. This is the one Jo says Mara kept.</p></div>
+        </div>
+        <div class="prose">
+          <p>You are Nia, sixteen, closing up Second Look charity shop alone. You have locked the front door. Jo left earlier.</p>
+          <p>The rag bin is for clothes that cannot be sold. Shop rules: anything in it costs £4, paid into the till.</p>
+          <p>You find a green-and-cream checked jacket with black leather sleeves and a short silver chain under a torn jumper. The brand label has been cut out. A blank cream sample tab is sewn inside the neckline. The lining has a small star pattern.</p>
+          <p>You pay £4 of your own money. The receipt is in your pocket. This jacket is yours. Buying it does not give you permission to copy its design.</p>
+          <p>The donation bag is still on the counter. It says:</p>
+          <p><strong>HOUSE OF VOSS — SAMPLES FROM THE 2006 COLLECTION<br>Donated last week</strong></p>
+          <p>Jo told you Mara gave her permission to donate everything in that bag. Jo did not know Sample 07 was inside.</p>
+          <p>You send Jo a photo of the bag. Jo has just sent a voicemail. On your phone, an ad says:</p>
+          <p><strong>KOPY — THE VOSS REVIVAL — MIDNIGHT, OLD STATION — LIVE<br>£400 FINDER’S FEE FOR A VERIFIED VOSS SAMPLE</strong></p>
+          <p>On the counter there is a leaflet:</p>
+          <p><strong>CITY FASHION MUSEUM — LATE ARCHIVE NIGHT — 22:00–00:30<br>The curator is looking for verified pieces from the 2006 Voss show.</strong></p>
+          <p>Your art-course deposit is £400, due Monday morning. You have £80 of your own savings — not the till money — and one jacket.</p>
+          <p><strong>One night. One jacket. Ten endings.</strong></p>
+        </div>
+        <div class="guide"><strong>How to play</strong>
+          <p>Read and listen. Choose what Nia does. Some choices open mini-games. Win the mini-games to collect proof or understanding. There are ten endings. Use Case notes at the top of the page if you need a word explained. Your progress is saved in this browser.</p>
+        </div>
+        ${state.replay?'<p class="small muted">Replay mode: Jo’s voicemail and the vocabulary task will open as already completed. Branch tasks and final choices reset. The endings you have collected stay saved.</p>':""}
+        <div class="start-row">
+          <div class="field"><label for="name">Name for your archive card (optional)</label><input id="name" type="text" maxlength="50" value="${esc(state.name)}" placeholder="e.g. Nia"></div>
+          <button class="btn primary" id="start" type="button">${state.replay?"Start replay":"Enter the archive"}</button>
+        </div>
+      </div>
+      <figure class="intro-visual">
+        <div class="photo-frame">
+          <img src="${IMG.hero}" alt="A checked wool jacket with black leather sleeves and a short silver chain lies on a charity-shop counter beside a cardboard box.">
+          <span class="stamp">Found · £4 · 21:17</span>
+          <figcaption>Second Look charity shop · Friday</figcaption>
+        </div>
+      </figure>
+    </div>
+  </section>`);
+  el.querySelector("#start").addEventListener("click",()=>{
+    state.name = el.querySelector("#name").value.trim().slice(0,50);
+    state.started = true; save(); go("G1");
+  });
+  return el;
+}
+
+function G1(){
+  if(state.games.g1) return g1Result();
+  const pins = G1_DETAILS.map((d,i)=>`<button class="pin" type="button" data-id="${d.id}" style="left:${d.left}%;top:${d.top}%" aria-label="Inspect detail ${i+1}">${i+1}</button>`).join("");
+  const el = h(`<section class="sheet paper">
+    <div class="sheet-meta"><span>Archive lab</span><span>Specimen 07</span></div>
+    <p class="kicker">Mini-game · Inspect the jacket</p>
+    <h2>Find proof of a Voss sample</h2>
+    <div class="guide"><strong>How to do this task</strong>
+      <ol class="steps">
+        <li>Jo sends you a photo of Sample 07 from the 2006 show. Compare the jacket in front of you with the photo.</li>
+        <li>Tap a numbered marker to look closely at one part of the jacket.</li>
+        <li>Read about the detail. Tap <strong>Add to my proof</strong> only for details that match the 2006 photo and help identify the jacket as a House of Voss studio sample.</li>
+      </ol>
+      <p style="margin:10px 0 0"><strong>To pass:</strong> you need the blank cream sample tab plus at least <strong>two more matching details</strong>. If you add a normal feature like black leather sleeves or black buttons, you fail.</p>
+    </div>
+    <div class="ref-card">
+      <div class="ref-head"><span>Reference photo · 2006 show</span><span>From Jo’s archive</span></div>
+      <p class="ref-note">The photo shows four details:</p>
+      <ul class="ref-list">
+        <li><strong>Blank cream sample tab</strong> inside the neckline.</li>
+        <li><strong>Real silver chain</strong> clipped high at the chest pocket.</li>
+        <li><strong>Green-and-cream woven check.</strong></li>
+        <li><strong>Star-pattern lining.</strong> Jo says this is the Voss family mark.</li>
+      </ul>
+    </div>
+    <div class="proof-bar"><span>Your proof list:</span><div id="proofChips" class="proof-empty">nothing yet</div></div>
+    <div class="game-frame"><img src="${IMG.inspect}" alt="Open checked jacket with black leather sleeves, star-pattern lining, a silver chain and a blank cream sample tab.">${pins}</div>
+    <p class="selected-line" aria-live="polite">Added to proof: <strong id="selectedCount">0</strong> of 6 details.</p>
+    <div class="actions"><button class="btn primary" id="checkG1" type="button">Check my proof list</button></div>
+    <div class="inspect-sheet" id="sheet" hidden role="dialog" aria-labelledby="sheetTitle">
+      <div class="sheet-top"><span class="sheet-kicker">Jacket detail</span><button class="sheet-close" id="sheetClose" type="button">Close</button></div>
+      <h3 id="sheetTitle"></h3>
+      <p id="sheetNote"></p>
+      <div class="sheet-actions"><button class="btn primary" id="sheetToggle" type="button">Add to my proof</button></div>
+    </div>
+  </section>`);
+  const selected = new Set();
+  let current = null, lastPin = null;
+  const sheet = el.querySelector("#sheet");
+  const sheetTitle = el.querySelector("#sheetTitle");
+  const sheetNote = el.querySelector("#sheetNote");
+  const sheetToggle = el.querySelector("#sheetToggle");
+  const sheetClose = el.querySelector("#sheetClose");
+  const chips = el.querySelector("#proofChips");
+  const count = el.querySelector("#selectedCount");
+
+  function proofNames(){ return [...selected].map(id=>G1_DETAILS.find(d=>d.id===id)).filter(Boolean); }
+  function renderChips(){
+    const picked = proofNames();
+    count.textContent = selected.size;
+    if(!picked.length){ chips.className="proof-empty"; chips.textContent="nothing yet"; return; }
+    chips.className="";
+    chips.innerHTML = picked.map(d=>`<span class="proof-chip">${esc(d.name)} <button type="button" data-remove="${d.id}" aria-label="Remove ${esc(d.name)} from proof">×</button></span>`).join("");
+    chips.querySelectorAll("[data-remove]").forEach(b=>{
+      b.addEventListener("click",()=>{
+        selected.delete(b.dataset.remove);
+        refresh();
+        if(current===b.dataset.remove) syncSheet();
+      });
+    });
+  }
+  function refresh(){
+    el.querySelectorAll(".pin").forEach(p=>{
+      const on = selected.has(p.dataset.id);
+      p.classList.toggle("selected",on);
+      p.classList.toggle("active",current===p.dataset.id);
+      p.setAttribute("aria-label",`Inspect detail ${p.textContent}${on?", added to proof":""}`);
+    });
+    renderChips();
+  }
+  function syncSheet(){
+    if(!current) return;
+    const on = selected.has(current);
+    sheetToggle.textContent = on ? "Remove from my proof" : "Add to my proof";
+    sheetToggle.classList.toggle("primary", !on);
+  }
+  function openSheet(id,pin){
+    current = id; lastPin = pin;
+    const d = G1_DETAILS.find(x=>x.id===id);
+    sheetTitle.textContent = d.name;
+    sheetNote.textContent = d.note;
+    sheet.hidden = false;
+    syncSheet(); refresh();
+    sheetTitle.setAttribute("tabindex","-1");
+    sheetTitle.focus({preventScroll:true});
+  }
+  function closeSheet(){
+    if(sheet.hidden) return;
+    sheet.hidden = true; current = null;
+    refresh();
+    if(lastPin) lastPin.focus({preventScroll:true});
+  }
+  el.querySelectorAll(".pin").forEach(pin=>{
+    pin.addEventListener("click",()=>openSheet(pin.dataset.id,pin));
+  });
+  sheetClose.addEventListener("click",closeSheet);
+  sheetToggle.addEventListener("click",()=>{
+    if(!current) return;
+    if(selected.has(current)) selected.delete(current); else selected.add(current);
+    syncSheet(); refresh();
+    toast(selected.has(current) ? "Added to your proof list." : "Removed from your proof list.");
+  });
+  el.addEventListener("keydown",e=>{ if(e.key==="Escape" && !sheet.hidden) closeSheet(); });
+  el.querySelector("#checkG1").addEventListener("click",()=>{
+    const arr=[...selected];
+    if(!arr.length){ toast("Add at least one detail to your proof list first."); return; }
+    const reals = arr.map(id=>G1_DETAILS.find(d=>d.id===id)).filter(d=>d.kind==="real");
+    const decoys = arr.map(id=>G1_DETAILS.find(d=>d.id===id)).filter(d=>d.kind==="decoy");
+    const pass = selected.has("label") && reals.length>=3 && decoys.length===0;
+    state.games.g1 = {pass,selected:arr};
+    state.tokens.label = pass;
+    save(); render();
+  });
+  return el;
+}
+function g1Result(){
+  const g = state.games.g1;
+  const picked = g.selected.map(id=>G1_DETAILS.find(d=>d.id===id)).filter(Boolean);
+  const decoys = picked.filter(d=>d.kind==="decoy");
+  const reals = picked.filter(d=>d.kind==="real");
+  const hasLabel = picked.some(d=>d.id==="label");
+  const listHtml = picked.length ? `<ul class="proof-feedback">${picked.map(d=>`<li><strong>${esc(d.name)}</strong> — ${d.kind==="decoy"?"normal feature, not proof":"proof detail"}</li>`).join("")}</ul>` : "";
+  const problems = [];
+  if(!hasLabel) problems.push("You did not add the blank cream sample tab.");
+  if(reals.length<3) problems.push(`You added ${reals.length} real proof detail${reals.length===1?"":"s"}. You need at least three real details, including the sample tab.`);
+  if(decoys.length) problems.push(`You added ${decoys.length} normal feature${decoys.length===1?"":"s"}. Normal features do not prove anything.`);
+  const el = h(`<section class="scene">
+    <p class="kicker">Mini-game · result</p>
+    <h2>${g.pass?"Sample identified":"Your proof list failed"}</h2>
+    <div class="prose">
+      <p>${g.pass?"You matched the blank cream sample tab and enough details to the 2006 photo. You can identify this as a House of Voss studio sample. You can use this later in the story.":"Your list does not match enough details in the 2006 photo."}</p>
+      ${listHtml}
+      ${g.pass?"":`<ul class="proof-feedback">${problems.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}
+      <p>${g.pass?"You can use this identification later in the story.":"Jo will still name House of Voss on her voicemail, but later you will not be able to identify the sample."}</p>
+    </div>
+    <div class="actions"><button class="btn primary" id="nextG1" type="button">Continue to Jo’s voicemail</button></div>
+  </section>`);
+  el.querySelector("#nextG1").addEventListener("click",()=>go("P3"));
+  return el;
+}
+
+function P3(){
+  return quizView({
+    id:"c1",kicker:"Task 1 · Listen to Jo’s voicemail",title:"What did Jo tell you?",
+    audio:{key:"jo",label:"Jo — voicemail"},
+    transcript:TRANSCRIPTS.jo,
+    introHtml:"<p class='prose'>It is 21:34. You have locked the front door. Jo left earlier. You put the phone on speaker.</p><div class='guide'><strong>How to do this task</strong><p>Listen to Jo’s voicemail. Then answer the five questions. You can listen again and you can open the transcript at any time. These answers do not change the story.</p></div>",
+    questions:C1,next:"P4"
+  });
+}
+function P4(){
+  return quizView({
+    id:"v1",kicker:"Task 2 · Vocabulary",title:"The words that matter tonight",
+    introHtml:"<div class='guide'><strong>How to do this task</strong><p>Choose the best word or phrase for each sentence. There is one correct answer for each. These answers do not change the story.</p></div>",
+    questions:V1,next:"D1"
+  });
+}
+
+function D1(){
+  const el = h(`<section class="scene">
+    <p class="kicker">Decision 1 · 21:40</p>
+    <h2>Post it, or keep it quiet?</h2>
+    <div class="guide"><strong>How to choose</strong><p>Choose one option. This decision changes what happens next.</p></div>
+    <div class="prose">
+      <p>You have one photo of the jacket and the shop’s Wi-Fi. Your thumbs are already over the screen.</p>
+      <p>Jo’s voicemail says she can’t tell you what to do. The launch is in two hours and twenty minutes.</p>
+    </div>
+    ${choiceBtn("postNow","Post the photo now","Let the internet decide. You will not be able to take it back.")}
+    ${choiceBtn("quietNow","Keep it quiet. Take the key and go to Weaver Lane","No attention. No proof. No idea what is behind the door.")}
+  </section>`);
+  el.querySelector("#postNow").addEventListener("click",()=>{ state.route.d1="post"; state.posted=true; save(); go("H1"); });
+  el.querySelector("#quietNow").addEventListener("click",()=>{ state.route.d1="quiet"; state.posted=false; save(); go("Q1"); });
+  return el;
+}
+
+function H1(){
+  const social = `<div class="social">
+    <div class="post-head"><strong>@nia.finds</strong><span>just now</span></div>
+    <img src="${IMG.hero}" alt="The jacket on the charity-shop counter.">
+    <p class="post-cap">found this in the rag bin. £4. is it a real house of voss sample??</p>
+    <div class="metrics">2.1k likes · 318 comments · 96 shares</div>
+    <div class="comments">
+      <div class="comment"><b>@dev.fits</b><span>no way that’s a 2006 Voss sample. the chain is real — look at the shadow. Kopy’s version is printed.</span></div>
+      <div class="comment"><b>@kiara.styles</b><span>post the label or it didn’t happen</span></div>
+      <div class="comment"><b>@kopy.official</b><span>Hi Nia — thanks for flagging this. Please DM us so we can make it right. We’d love to compare it with our Voss Revival before launch.</span></div>
+      <div class="comment"><b>@anon_archive</b><span>careful. that star isn’t yours to give away. the person who made it hasn’t spoken in years.</span></div>
+      <div class="comment"><b>@thread.archive</b><span>Tess Okafor cut the 2006 samples. She says her mother taught that star weave to Mara’s grandmother. Why is only Voss credited?</span></div>
+    </div>
+    <div class="dm"><strong>DM · @elias.crane</strong><br>I collect 2000s archive pieces. I’ll pay £400 cash tonight for Sample 07. I have the 2006 show programme — I can tell you what the star means.</div>
+    <div class="linkbox"><strong>KOPY</strong> · Compare the original with the Kopy Revival — spot the difference before midnight.</div>
+  </div>`;
+  return quizView({
+    id:"c2h",kicker:"Task 3 · Reading",title:"What is the internet saying?",
+    introHtml:"<div class='guide'><strong>How to do this task</strong><p>Read the post, the comments and the messages. Then answer the five questions. These answers do not change the story.</p></div>"+social,
+    questions:C2H,next:"G2H"
+  });
+}
+
+function G2H(){
+  if(state.games.g2h) return g2hResult();
+  const items = G2H_DETAILS.map(d=>`<div class="compare-item" data-id="${d.id}" role="group" aria-label="${esc(d.name)}">
+    <div><strong>${esc(d.name)}</strong><small>Same or different on Kopy’s jacket?</small></div>
+    <div class="seg"><button type="button" data-v="same" aria-pressed="false">Same</button><button type="button" data-v="different" aria-pressed="false">Different</button></div>
+  </div>`).join("");
+  const el = h(`<section class="sheet paper">
+    <div class="sheet-meta"><span>Archive lab</span><span>Comparison 07 / K</span></div>
+    <p class="kicker">Mini-game · Spot the copy</p>
+    <h2>Find the proof</h2>
+    <div class="guide"><strong>How to do this task</strong>
+      <ol class="steps">
+        <li>Kopy’s page invites you to compare the two jackets before the launch. Look at the original on the left and Kopy’s copy on the right.</li>
+        <li>For each detail, choose <strong>Same</strong> or <strong>Different</strong>.</li>
+        <li>To pass: at least <strong>three correct “Different”</strong> answers, and no more than one mistake on a “Same” item.</li>
+      </ol>
+    </div>
+    <div class="art-wrap">
+      <img src="${IMG.compare}" alt="Side-by-side comparison: original Sample 07 on the left with woven check, star-pattern lining, real chain and cream sample tab; Kopy copy on the right with printed check, plain lining, flat printed chain and white label.">
+      <span class="img-tag left">Original · Sample 07</span><span class="img-tag right">Kopy · Revival</span>
+    </div>
+    <div class="compare-list">${items}</div>
+    <div class="actions"><button class="btn primary" id="checkG2H" type="button">Check comparison</button></div>
+  </section>`);
+  const answers = {};
+  el.querySelectorAll(".seg button").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const item = btn.closest(".compare-item");
+      answers[item.dataset.id] = btn.dataset.v;
+      item.querySelectorAll(".seg button").forEach(b=>{
+        const on = b===btn;
+        b.classList.toggle("active",on);
+        b.setAttribute("aria-pressed",on?"true":"false");
+      });
+    });
+  });
+  el.querySelector("#checkG2H").addEventListener("click",()=>{
+    if(Object.keys(answers).length < G2H_DETAILS.length){ toast("Mark all eight details first."); return; }
+    const correctDiff = G2H_DETAILS.filter(d=>d.answer==="different" && answers[d.id]==="different").length;
+    const wrongDiff = G2H_DETAILS.filter(d=>d.answer==="same" && answers[d.id]==="different").length;
+    const pass = correctDiff>=3 && wrongDiff<=1;
+    state.tokens.evidence = pass;
+    state.evidenceSource = pass ? "comparison" : null;
+    state.games.g2h = {pass,correctDiff,wrongDiff,answers};
+    save(); render();
+  });
+  return el;
+}
+function g2hResult(){
+  const g = state.games.g2h;
+  const el = h(`<section class="scene">
+    <p class="kicker">Mini-game · result</p>
+    <h2>${g.pass?"Comparison secured":"Not enough proof"}</h2>
+    <div class="prose">
+      <p>You found <strong>${g.correctDiff} of 4</strong> real differences and marked <strong>${g.wrongDiff}</strong> matching detail${g.wrongDiff===1?"":"s"} as different.</p>
+      <p>Pass requires at least three differences and no more than one false difference.</p>
+      <p class="small muted">Different: check pattern, chain, lining, sample tab. Same: leather sleeves, collar shape, buttons, pockets.</p>
+      <p>${g.pass?"You can now show that Kopy’s copy is not the same garment.":"You can explain your claim, but you do not have evidence you can share."}</p>
+    </div>
+    <div class="actions"><button class="btn primary" id="nextG2H" type="button">Continue</button></div>
+  </section>`);
+  el.querySelector("#nextG2H").addEventListener("click",()=>go(g.pass?"H3K":"H3E"));
+  return el;
+}
+
+function H3K(){
+  const el = h(`<section class="scene">
+    <p class="kicker">Audio · 23:20</p>
+    <h2>Priya from Kopy</h2>
+    ${audioView("priya","Priya — voice note")}
+    ${transcriptBlock(TRANSCRIPTS.priya)}
+    <div class="guide"><strong>How to choose</strong><p>Listen to Priya. Then choose where Nia goes next. This decision changes the story.</p></div>
+    <div class="prose">
+      <p>You spend the next hour reading replies and travelling across town. It is 23:20.</p>
+      <p>There is a pop-up at the old station and a bookstall under the arches. Both are open. Both want the jacket.</p>
+    </div>
+    ${choiceBtn("goKopy","Meet Priya at the Kopy pop-up","She has £400 and a contract.")}
+    ${choiceBtn("goElias","Meet Elias at the bookstall","He says he can explain the star.")}
+  </section>`);
+  el.querySelector("#goKopy").addEventListener("click",()=>go("H4K"));
+  el.querySelector("#goElias").addEventListener("click",()=>go("H4E"));
+  return el;
+}
+function H3E(){
+  const el = h(`<section class="scene">
+    <p class="kicker">Message · 23:18</p>
+    <h2>Elias Crane</h2>
+    <div class="dm"><strong>@elias.crane</strong><br>I saw your post. You don’t have proof of the difference? I do. The 2006 show programme is on my stall. I’ll be here until midnight. I’ll pay £400 for Sample 07.</div>
+    <div class="guide"><strong>How to choose</strong><p>Read Elias’s message. Then choose where Nia goes next. This decision changes the story.</p></div>
+    <div class="prose">
+      <p>You spend the next hour reading replies and travelling across town. It is 23:18.</p>
+      <p>The Kopy pop-up is at the old station, two minutes away. Elias’s bookstall is at the north end of the market. You need to choose where to go first.</p>
+    </div>
+    ${choiceBtn("toElias","Go to Elias’s bookstall","He has the programme — and £400.")}
+    ${choiceBtn("toKopy","Go to Kopy’s pop-up","Priya has a contract and a launch.")}
+  </section>`);
+  el.querySelector("#toElias").addEventListener("click",()=>go("H4E"));
+  el.querySelector("#toKopy").addEventListener("click",()=>go("H4K"));
+  return el;
+}
+function H4K(){
+  const el = h(`<section class="scene">
+    <figure class="figure"><img src="${IMG.copy}" alt="A copy of the jacket with a plain lining, a white label and a flat printed chain."><figcaption>The Kopy version. It looks almost right.</figcaption></figure>
+    <p class="kicker">Kopy pop-up · 23:43</p>
+    <h2>A licence and a stage</h2>
+    <div class="prose">
+      <p>The old ticket hall smells of new plastic. Priya is waiting under a screen that says <strong>VOSS REVIVAL</strong>. She smiles.</p>
+      <p>“The 2006 settlement gave Kopy a licence for the Voss collection. Our lawyers say the star is a traditional pattern. Nobody owns a pattern like that.”</p>
+      <p>She points to the stage. “Just before midnight, you sign. We pay £400. The label reads: <em>Found by Nia.</em> Archive: House of Voss.”</p>
+      <p>You still have the jacket. You have not agreed to anything.</p>
+    </div>
+    ${choiceBtn("toLaunch","Walk to the launch","Sign just before midnight.")}
+    ${choiceBtn("toTess","Leave. Take the jacket to Tess at the night market","No deal. Tess was Mara’s pattern cutter.")}
+  </section>`);
+  el.querySelector("#toLaunch").addEventListener("click",()=>go("F1"));
+  el.querySelector("#toTess").addEventListener("click",()=>go("F3"));
+  return el;
+}
+function H4E(){
+  const el = h(`<section class="scene">
+    <p class="kicker">Elias’s bookstall · 23:41</p>
+    <h2>Page 14</h2>
+    <div class="prose">
+      <p>Elias Crane opens a 2006 show programme on the table. He turns to page 14.</p>
+      <p><strong>Pattern cutting: Tess Okafor<br>Star weave: Okafor family</strong></p>
+      <p>“The star is woven, not printed. Tess’s mother taught the weave to Mara’s grandmother. That is why the label says Voss: the famous designer’s name received the credit.”</p>
+      <p>He closes the programme before you can photograph it. “Mara has refused every commercial reissue since. She wants the jacket archived, not sold. I will pay £400 and keep it safe.”</p>
+      <p>The clock on the station wall says 23:41. He will be here until midnight.</p>
+    </div>
+    <div class="actions"><button class="btn primary" id="stayElias" type="button">Stay at the bookstall</button></div>
+  </section>`);
+  el.querySelector("#stayElias").addEventListener("click",()=>go("F2"));
+  return el;
+}
+
+function Q1(){
+  return quizView({
+    id:"c2q",kicker:"Task 4 · Listen to Mara’s intercom",title:"The studio on Weaver Lane",
+    audio:{key:"mara",label:"Mara — studio intercom"},
+    transcript:TRANSCRIPTS.mara,
+    introHtml:"<p class='prose'>It is 22:14. You use the key on the street door. A narrow stairwell leads up to a second locked door. On the wall, an intercom crackles.</p><div class='guide'><strong>How to do this task</strong><p>Listen to Mara on the intercom. Then answer the four questions. You can listen again and open the transcript at any time. These answers do not change the story.</p></div>",
+    questions:C2Q,next:"G2Q"
+  });
+}
+
+function G2Q(){
+  if(state.games.g2q) return g2qResult();
+  const tiles = LOOM_TILES.map((t,i)=>`<button type="button" class="loom-tile ${t.cls}" data-i="${i}" aria-label="Tile ${i+1}: ${t.name}">${t.sym}</button>`).join("");
+  const el = h(`<section class="sheet paper">
+    <div class="sheet-meta"><span>Archive lab</span><span>Loom test 07</span></div>
+    <p class="kicker">Mini-game · The Loom</p>
+    <h2>Repeat the threads</h2>
+    <div class="guide"><strong>How to do this task</strong>
+      <ol class="steps">
+        <li>At the top of the stairs is a shared landing. A hand loom stands by the window. Someone has threaded it into a star.</li>
+        <li>Press <strong>Start</strong>. The loom will flash a pattern on the tiles.</li>
+        <li>Watch carefully. Then tap the same tiles in the same order. There are three rounds. Win <strong>two rounds</strong> to pass.</li>
+      </ol>
+    </div>
+    <div class="loom-panel">
+      <div class="loom locked" id="loom">${tiles}</div>
+      <p class="loom-status" id="loomStatus" aria-live="polite">Press start.</p>
+      <p class="sr-only" id="loomSr" aria-live="assertive"></p>
+    </div>
+    <p class="loom-caption">Each tile has a symbol as well as a colour. The sequence is also announced to screen readers.</p>
+    <div class="actions"><button class="btn primary" id="loomStart" type="button">Start</button></div>
+  </section>`);
+  const token = renderToken;
+  const board = el.querySelector("#loom");
+  const status = el.querySelector("#loomStatus");
+  const sr = el.querySelector("#loomSr");
+  const startBtn = el.querySelector("#loomStart");
+  let round = 0, won = 0, accepting = false, input = [], running = false;
+  function flash(i){
+    const b = board.querySelector(`[data-i="${i}"]`);
+    if(!b) return;
+    b.classList.add("flash");
+    setTimeout(()=>b.classList.remove("flash"),360);
+  }
+  async function runRound(){
+    if(token!==renderToken) return;
+    if(round>=3){ finish(); return; }
+    status.textContent = `Round ${round+1} of 3 — watch.`;
+    board.classList.add("locked");
+    await sleep(450);
+    const seq = LOOM_SEQS[round];
+    for(const idx of seq){
+      if(token!==renderToken) return;
+      const tile = LOOM_TILES[idx];
+      sr.textContent = `Watch: ${tile.name}`;
+      flash(idx);
+      await sleep(600);
+    }
+    sr.textContent = "";
+    if(token!==renderToken) return;
+    status.textContent = "Your turn — repeat the pattern.";
+    board.classList.remove("locked");
+    accepting = true; input = [];
+  }
+  function finish(){
+    if(token!==renderToken) return;
+    const pass = won>=2;
+    state.tokens.pattern = pass;
+    state.games.g2q = {pass,roundsWon:won,rounds:3};
+    save(); render();
+  }
+  startBtn.addEventListener("click",()=>{
+    if(running) return;
+    running = true; startBtn.disabled = true;
+    runRound();
+  });
+  board.addEventListener("click", async (e)=>{
+    const b = e.target.closest(".loom-tile");
+    if(!b || !accepting) return;
+    const idx = Number(b.dataset.i);
+    b.classList.add("hit");
+    setTimeout(()=>b.classList.remove("hit"),150);
+    input.push(idx);
+    const seq = LOOM_SEQS[round];
+    for(let j=0;j<input.length;j++){
+      if(input[j]!==seq[j]){
+        accepting = false; board.classList.add("locked");
+        status.textContent = "Not quite. The threads reset.";
+        round++;
+        await sleep(900);
+        if(token===renderToken) runRound();
+        return;
+      }
+    }
+    if(input.length===seq.length){
+      accepting = false; board.classList.add("locked");
+      won++;
+      status.textContent = "Round clear.";
+      round++;
+      await sleep(800);
+      if(token===renderToken) runRound();
+    }
+  });
+  return el;
+}
+function g2qResult(){
+  const g = state.games.g2q;
+  const starSvg = `<div class="loom-proof">
+    <svg viewBox="0 0 120 120" width="130" height="130" role="img" aria-label="A woven star made from two sets of crossing threads.">
+      <g fill="none" stroke="#f3e8d0" stroke-width="1" opacity=".32">
+        <path d="M10 30H110M10 45H110M10 60H110M10 75H110M10 90H110"/>
+        <path d="M30 10V110M45 10V110M60 10V110M75 10V110M90 10V110"/>
+      </g>
+      <g fill="none" stroke="#d9a441" stroke-width="3" stroke-linejoin="round">
+        <rect x="32" y="32" width="56" height="56"/>
+        <rect x="32" y="32" width="56" height="56" transform="rotate(45 60 60)"/>
+      </g>
+    </svg>
+  </div>`;
+  const el = h(`<section class="scene">
+    <p class="kicker">Mini-game · result</p>
+    <h2>${g.pass?"You see the star":"The pattern is still a blur"}</h2>
+    <div class="prose">
+      <p>You completed <strong>${g.roundsWon} of 3</strong> rounds. You needed at least two.</p>
+      ${g.pass?starSvg:""}
+      <p>${g.pass?"The threads form a star: it is woven into the cloth, not printed on top. You will not forget the pattern of Tess’s mother’s weave.":"You leave the landing without understanding the star."}</p>
+    </div>
+    <div class="actions"><button class="btn primary" id="nextG2Q" type="button">Continue</button></div>
+  </section>`);
+  el.querySelector("#nextG2Q").addEventListener("click",()=>go(g.pass?"F3":"Q2A"));
+  return el;
+}
+
+function Q2A(){
+  const el = h(`<section class="scene">
+    <p class="kicker">Old studio · 23:29</p>
+    <h2>A clipping in the stairwell</h2>
+    <div class="prose">
+      <p>It is 23:29. You have spent an hour in the stairwell, reading the old studio notices and watching the market lamps come on outside.</p>
+      <p>At the bottom of the stairs, a framed newspaper clipping hangs beside the door:</p>
+      <p><strong>KOPY ACCUSED OF COPYING VOSS COLLECTION</strong><br>12 March 2006</p>
+      <p>The article quotes Mara’s lawyer: “They copied the check, the chain and the star.”</p>
+      <p>You photograph it. It is not proof of tonight’s copy. It is evidence that Kopy was accused of copying her before.</p>
+    </div>
+    <div class="actions"><button class="btn primary" id="nextQ2A" type="button">Go to Tess’s stall</button></div>
+  </section>`);
+  el.querySelector("#nextQ2A").addEventListener("click",()=>go("F3"));
+  return el;
+}
+
+function F1(){
+  const t = state.tokens;
+  const canFix = t.evidence===true && state.tessClaim===true;
+  const el = h(`<section class="scene">
+    <p class="kicker">The final choice · 23:57</p>
+    <h2>The launch</h2>
+    <div class="guide"><strong>How to choose</strong><p>Choose one option. Some options are locked because you do not have the evidence or the name they need.</p></div>
+    <div class="prose">
+      <p>The old station is a wall of light. Three television cameras stand beside a red carpet. A livestream crew holds phones above the crowd. A screen says:</p>
+      <p><strong>VOSS REVIVAL — LIVE AT MIDNIGHT</strong></p>
+      <p>Influencers in green-and-cream checks are already taking photos. Priya waits at the door with a tablet. Tess is not here. The jacket is still in your bag.</p>
+      <p>Kopy will pay £400 for Sample 07. The launch goes ahead in three minutes.</p>
+    </div>
+    ${choiceBtn("f1sign","Sign Kopy’s contract. Take the £400.","The label reads: Found by Nia. Archive: House of Voss.")}
+    ${choiceBtn("f1post","Post everything you know.","The internet sees it now, in front of the cameras.")}
+    ${choiceBtn("f1wear","Put the jacket on and walk down the red carpet.","Every camera in the room is filming.")}
+    ${canFix
+      ? choiceBtn("f1fix","Demand a correction on the launch stage.","You have evidence to publish and a name to put on the label.")
+      : `<button class="choice locked" type="button" disabled><strong>Demand a correction on the launch stage</strong><span class="lock">Locked: you need evidence you can publish and Tess’s account of the pattern.</span></button>`}
+  </section>`);
+  el.querySelector("#f1sign").addEventListener("click",()=>{ state.tokens.money="kopy"; state.jacketHolder="kopy"; state.route.d3="kopy"; save(); go("E1"); });
+  el.querySelector("#f1post").addEventListener("click",()=>{ state.posted=true; state.route.d3="post"; save(); go(state.tokens.evidence===true?"E2":"E3"); });
+  el.querySelector("#f1wear").addEventListener("click",()=>{ state.jacketHolder="nia"; state.route.d3="wear"; save(); go("E6"); });
+  const fix = el.querySelector("#f1fix");
+  if(fix) fix.addEventListener("click",()=>{ state.tokens.money="kopy"; state.jacketHolder="kopy"; state.route.d3="fix"; save(); go("E10"); });
+  return el;
+}
+
+function F2(){
+  const t = state.tokens;
+  const canTess = t.label===true;
+  const el = h(`<section class="scene">
+    <p class="kicker">The final choice · 23:56</p>
+    <h2>Elias’s bookstall</h2>
+    <div class="guide"><strong>How to choose</strong><p>Choose one option. Some options are locked because you do not have the proof they need.</p></div>
+    <div class="prose">
+      <p>Elias has cleared the front of his stall. The 2006 programme lies open at page 14. He has an envelope of £400 on the table.</p>
+      <p>Three television cameras are filming at the old station, two minutes away. The launch starts at midnight.</p>
+      <p>You still have the jacket. Elias will be here until twelve.</p>
+    </div>
+    ${choiceBtn("f2take","Take Elias’s £400.","He knows what the jacket is. The jacket goes with him.")}
+    ${choiceBtn("f2post","Post everything you know.","The internet sees it now.")}
+    ${choiceBtn("f2leave","Leave the jacket with Elias for his private archive.","No money. He will keep it safe, privately.")}
+    ${canTess
+      ? choiceBtn("f2tess","Take the jacket to Tess and put both names forward.","Tess’s stall is at the far end of the market. She knows Mara’s offer.")
+      : `<button class="choice locked" type="button" disabled><strong>Take the jacket to Tess and put both names forward</strong><span class="lock">Locked: you cannot prove this is Sample 07. The museum needs the blank cream sample tab.</span></button>`}
+  </section>`);
+  el.querySelector("#f2take").addEventListener("click",()=>{ state.tokens.money="elias"; state.jacketHolder="elias"; state.route.d3="elias"; save(); go("E1"); });
+  el.querySelector("#f2post").addEventListener("click",()=>{ state.posted=true; state.route.d3="post"; save(); go(state.tokens.evidence===true?"E2":"E3"); });
+  el.querySelector("#f2leave").addEventListener("click",()=>{ state.tokens.money=null; state.jacketHolder="elias"; state.route.d3="archive"; save(); go("E9"); });
+  const tess = el.querySelector("#f2tess");
+  if(tess) tess.addEventListener("click",()=>go("F3"));
+  return el;
+}
+
+function F3(){
+  const t = state.tokens;
+  const askedStar = state.f3.askedStar;
+  const askedMuseum = state.f3.askedMuseum;
+  const canJoint = t.label===true && t.pattern===true && state.tessClaim===true && state.museum===true;
+  const missing = [];
+  if(t.label!==true) missing.push("the blank cream sample tab");
+  if(t.pattern!==true) missing.push("understanding of the star");
+  if(!state.tessClaim) missing.push("Tess’s account of the pattern");
+  if(!state.museum) missing.push("Tess’s account of Mara’s offer");
+  const showStarAsk = !state.tessClaim || t.pattern!==true;
+  const showMuseumAsk = !state.museum;
+  let opts = "";
+  opts += choiceBtn("f3kopy","Take Kopy’s £400 at the old station.","Priya’s contract: £400, label says Found by Nia. Archive: House of Voss.");
+  opts += choiceBtn("f3post","Post everything you know.",t.evidence===true?"You have evidence you can publish.":"You can explain your claim. Do you have evidence?");
+  if(showStarAsk) opts += choiceBtn("f3askStar","Ask Tess about the star and the pattern.","She was Mara’s pattern cutter.");
+  if(showMuseumAsk) opts += choiceBtn("f3askMuseum","Ask Tess what Mara will agree to.","Mara has a condition for any archive or reissue.");
+  opts += choiceBtn("f3give","Give the jacket to Tess and let Mara decide.","Mara’s lawyer pays £400. Her name alone goes on the label.");
+  if(canJoint){
+    opts += choiceBtn("f3joint","Propose a joint archive with Tess.","Both names on the label. The museum is open until 00:15.");
+  } else {
+    opts += `<button class="choice locked" type="button" disabled><strong>Propose a joint archive with Tess</strong><span class="lock">Locked: you still need ${esc(missing.join(", "))}.</span></button>`;
+  }
+  const starBlock = askedStar ? `<div class="convo"><p>Tess turns the lining to the lamp. “The star is woven into the cloth, not printed. My mother taught that weave to Mara’s grandmother. I cut the 2006 samples. The label only said House of Voss. Mara has never put my family’s name on it.”</p><p>The lamp hums. The clock moves to 23:49.</p></div>` : "";
+  const museumBlock = askedMuseum ? `<div class="convo"><p>Tess says: “Mara still refuses Kopy’s mass-produced copies. But she will consider fifty pieces if both families agree and both names appear. The city museum is open until 00:15. Its curator has offered £400 for the original jacket. Jo’s shop can pass the fee to you.”</p><p>The clock moves to 23:50.</p></div>` : "";
+  const el = h(`<section class="scene">
+    <p class="kicker">The final choice · The night market</p>
+    <h2>Tess’s stall</h2>
+    <div class="guide"><strong>How to choose</strong><p>Choose one option. Some options are locked because you do not have the proof or the information they need. You can ask Tess questions without leaving the stall.</p></div>
+    <div class="prose">
+      <p>The market is closing. People are walking toward the old station for Kopy’s launch. Tess turns the jacket under a single lamp.</p>
+      <p>“I recognise this jacket. This is Mara’s Sample 07.”</p>
+      <p>She cannot pay you. She says Kopy is offering £400 at the old station. She also says Mara’s lawyer has offered a £400 finder’s fee if the jacket goes back to Mara alone. You still have the jacket.</p>
+    </div>
+    ${starBlock}
+    ${museumBlock}
+    ${opts}
+  </section>`);
+  el.querySelector("#f3kopy").addEventListener("click",()=>{ state.tokens.money="kopy"; state.jacketHolder="kopy"; state.route.d3="kopy"; save(); go("E1"); });
+  el.querySelector("#f3post").addEventListener("click",()=>{ state.posted=true; state.route.d3="post"; save(); go(state.tokens.evidence===true?"E2":"E3"); });
+  const askStar = el.querySelector("#f3askStar");
+  if(askStar) askStar.addEventListener("click",()=>{ state.tokens.pattern=true; state.tessClaim=true; state.f3.askedStar=true; save(); render(); });
+  const askMuseum = el.querySelector("#f3askMuseum");
+  if(askMuseum) askMuseum.addEventListener("click",()=>{ state.museum=true; state.f3.askedMuseum=true; save(); render(); });
+  el.querySelector("#f3give").addEventListener("click",()=>{ state.jacketHolder="mara"; state.route.d3="mara"; save(); go(state.tokens.pattern===true?"E4":"E5"); });
+  const joint = el.querySelector("#f3joint");
+  if(joint) joint.addEventListener("click",()=>{ state.route.d3="joint"; save(); go("G3"); });
+  return el;
+}
+
+function G3(){
+  if(state.games.g3) return g3Result();
+  const fieldset = (name,title,items) => `<fieldset class="fieldset"><legend>${title}</legend>${items.map(it=>`<label class="opt"><input type="radio" name="${name}" value="${it.id}"><span><strong>${esc(it.label)}</strong></span></label>`).join("")}</fieldset>`;
+  const el = h(`<section class="sheet paper">
+    <div class="sheet-meta"><span>Reissue form</span><span>Licence 07</span></div>
+    <p class="kicker">Final game · The Credit Table</p>
+    <h2>The museum, 00:05</h2>
+    <div class="guide"><strong>How to do this task</strong>
+      <ol class="steps">
+        <li>Mara and Tess have agreed to meet the museum curator at 00:15. You have ten minutes to prepare the label.</li>
+        <li>The museum has offered £400 for the original jacket. Before the purchase can go ahead, Mara and Tess must approve the credit and reissue agreement.</li>
+        <li>Choose one option in each row. The label must credit both families and keep the original star lining in the archive.</li>
+      </ol>
+    </div>
+    ${fieldset("g3credit","1. Designer credit",CREDIT_OPTIONS.credit)}
+    ${fieldset("g3star","2. Star use",CREDIT_OPTIONS.star)}
+    ${fieldset("g3release","3. Release",CREDIT_OPTIONS.release)}
+    <div class="actions"><button class="btn primary" id="checkG3" type="button">Submit to Mara and Tess</button></div>
+  </section>`);
+  el.querySelector("#checkG3").addEventListener("click",()=>{
+    const pick = n=>{ const x=el.querySelector(`input[name="${n}"]:checked`); return x?x.value:null; };
+    const ids = {credit:pick("g3credit"),star:pick("g3star"),release:pick("g3release")};
+    if(Object.values(ids).some(v=>v===null)){ toast("Choose one option in every row."); return; }
+    const reasons = [];
+    if(ids.credit==="A") reasons.push("“Designed by Mara Voss” leaves out the Okafor family.");
+    if(ids.credit==="C") reasons.push("“Designed by Kopy Studio” gives the credit to Kopy.");
+    if(ids.star==="B") reasons.push("Licensing the star to Kopy puts it back into mass production.");
+    if(ids.star==="C") reasons.push("The star is reprinted in neon pink.");
+    if(ids.release==="B") reasons.push("A mass-market drop undoes the archive agreement.");
+    if(ids.release==="C") reasons.push("A private collection gives no public access.");
+    const pass = ids.credit==="B" && ids.star==="A" && ids.release==="A";
+    state.games.g3 = {pass,credit:ids.credit,star:ids.star,release:ids.release,reasons};
+    save(); render();
+  });
+  return el;
+}
+function g3Result(){
+  const g = state.games.g3;
+  const el = h(`<section class="scene">
+    <p class="kicker">Final game · result</p>
+    <h2>${g.pass?"Mara and Tess sign the label":"The curator will not sign this"}</h2>
+    <div class="prose">
+      ${g.pass
+        ? `<p>The label reads: “Designed by Mara Voss. Pattern cutting by Tess Okafor. Star weave taught by the Okafor family, with permission.” The original star lining stays in the museum archive. The reissue is small: fifty numbered pieces with plain linings. The museum pays the £400 acquisition fee.</p>`
+        : `<p>The curator reads the label and puts it down.</p><ul class="proof-feedback">${g.reasons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p>You leave the museum with the jacket.</p>`}
+    </div>
+    <div class="actions"><button class="btn primary" id="nextG3" type="button">${g.pass?"Go to the archive":"See what happens"}</button></div>
+  </section>`);
+  el.querySelector("#nextG3").addEventListener("click",()=>{
+    state.jacketHolder = g.pass ? "museum" : "nia";
+    save(); go(g.pass?"E7":"E8");
+  });
+  return el;
+}
+
+function endingText(id){
+  const t = state.tokens;
+  const m = t.money;
+  const reasons = (state.games.g3 && state.games.g3.reasons && state.games.g3.reasons.length)
+    ? state.games.g3.reasons.join(" ")
+    : "The label did not meet the museum’s conditions.";
+  switch(id){
+    case "E1":
+      if(m==="elias"){
+        return [
+          "You take Elias’s £400. The jacket leaves your hands. On Monday morning the deposit is paid and your place on the course is safe.",
+          "Elias keeps Sample 07 in a private collection. He knows exactly what it is. He does not share it.",
+          "You got what you needed. The jacket got a price."
+        ];
+      }
+      return [
+        "You sign Kopy’s contract. Priya pays you £400. The label reads: Found by Nia. Archive: House of Voss. On Monday morning the deposit is paid and your place on the course is safe.",
+        "Kopy’s launch goes ahead at 00:01; the Voss Revival is in every colour and every size. The label does not say Tess Okafor.",
+        "You got what you needed. The jacket got a price."
+      ];
+    case "E2":
+      return [
+        "You post an update with everything you have. It includes evidence people can check. It does not settle the question of who has the rights.",
+        state.evidenceSource==="newspaper"
+          ? "The post includes the 2006 newspaper report. Kopy calls it old news, but the timing is terrible. By morning, journalists are asking about the missing family credit and the licence. Kopy pauses sales while it reviews the agreement."
+          : "The post includes side-by-side photos. Kopy cannot explain the star lining or the printed chain. By morning, journalists are asking about the missing family credit and the licence. Kopy pauses sales while it reviews the agreement.",
+        "The jacket is still with you. You still cannot pay the deposit."
+      ];
+    case "E3": {
+      let detail;
+      if(t.label===true) detail = "You have a close-up of the sample tab, but no comparison and no document you can publish.";
+      else if(t.pattern===true) detail = "You have seen the programme and you understand the star, but Elias would not let you photograph it.";
+      else detail = "You cannot prove this is a Voss sample, and you have no document to publish.";
+      return [
+        "You post everything you can.",
+        detail,
+        "Kopy replies in minutes: “This is a misleading rumour from a charity-shop volunteer.” The launch goes ahead at midnight.",
+        "You can explain your claim, but you do not have evidence you can share. The deposit is not paid."
+      ];
+    }
+    case "E4": {
+      const known = state.tessClaim
+        ? "You knew the Okafor family’s part in the story. Their name is still missing."
+        : "You never learned who taught the weave.";
+      return [
+        "You hand the jacket to Tess. “I want Mara to have it,” you say. Tess takes it to Mara. Mara’s lawyer pays the £400 finder’s fee. A small licensed reissue follows. The label reads: Designed by Mara Voss. Star used with permission. Tess’s family is not credited.",
+        known,
+        "On Monday, the deposit is paid and your place is safe. The reissue is beautiful. It is also incomplete."
+      ];
+    }
+    case "E5":
+      return [
+        "Tess takes the jacket and turns the lining to the lamp. “This is Mara’s,” she says. “But you still don’t know what the star means, do you?”",
+        "You brought the object, not the story. Tess sends it to Mara’s archive anyway. Kopy launches at midnight.",
+        "The archive gets the jacket. You get a thank-you and a bus fare home. The deposit is not paid."
+      ];
+    case "E6":
+      return [
+        "You put the jacket on and walk down the red carpet into Kopy’s launch. By 00:03 you are on every phone in the room.",
+        "The Voss Revival becomes “the night the lost jacket walked in”. Kopy loses control of its own publicity. Mara’s star becomes your viral moment. Tess’s name is not in the story.",
+        "Mara will not speak to you. The deposit is not paid."
+      ];
+    case "E7":
+      return [
+        "You have the sample tab, the star and the story. You refuse the money and you refuse to let only one name go on the label.",
+        "At 00:15, Mara and Tess meet the museum curator. The label reads: “Designed by Mara Voss. Pattern cutting by Tess Okafor. Star weave taught by the Okafor family, with permission.” The original star lining stays in the museum archive. The reissue is small: fifty numbered pieces with plain linings.",
+        "The museum pays the £400 acquisition fee. On Monday the deposit is paid. Both names are on the label. Kopy’s copy is now just a copy."
+      ];
+    case "E8":
+      return [
+        `The curator reads the label and puts it down. ${reasons}`,
+        "You leave the museum with the jacket. The archive agreement cannot go ahead before Monday. Kopy’s launch goes ahead anyway.",
+        "You had the jacket, the star and the right idea. A credited archive needs both names, permission and limits on copying. There is no deposit."
+      ];
+    case "E9":
+      return [
+        "You leave the jacket with Elias. He does not pay you. He writes a private label in pencil: House of Voss, Sample 07, pattern cutting by Tess Okafor.",
+        "The jacket will be kept safe in a climate-controlled room. It will not be in a museum. It will not be in a book. No one will see the star unless Elias invites them.",
+        "Kopy launches at midnight. The deposit is not paid. The jacket survives; the story stays in a private room."
+      ];
+    case "E10":
+      return [
+        "You walk up to Priya with the evidence on your phone. “Put the right names on it,” you say, “or I post this now.”",
+        "Priya makes a call. The credit line on the screen changes: Archive: House of Voss · Pattern cutting: Tess Okafor · Star weave: Okafor family · Found by Nia.",
+        "You sign the revised contract and hand Priya the jacket. She pays you £400. Kopy’s launch goes ahead at midnight. The copies are still cheap and everywhere. The names are there now. But credit is not permission; Kopy still plans thousands of copies.",
+        "You have a credit line and a deposit. The star is now being sold in shops everywhere. It is a win, and it is not the whole win."
+      ];
+    default:
+      return ["The story ends here."];
+  }
+}
+function endingView(id){
+  const meta = ENDING_META[id];
+  const paras = endingText(id);
+  const gallery = ENDING_ORDER.map(k=>`<div class="gallery-item ${state.endingGallery.includes(k)?"found":""}"><span>Ending ${ENDING_META[k].num}</span>${state.endingGallery.includes(k)?esc(ENDING_META[k].title):"Locked"}</div>`).join("");
+  const el = h(`<section class="scene ending">
+    <span class="end-badge">Ending ${meta.num} of 10</span>
+    <p class="kicker" style="margin-top:16px">Sample 07 · The Midnight Reissue</p>
+    <h2>${meta.title}</h2>
+    <div class="prose">${paras.map(x=>`<p>${esc(x)}</p>`).join("")}</div>
+    ${statusPills()}
+    <p class="small muted"><strong>Why this ending:</strong> ${esc(meta.note)}</p>
+    <p class="small"><strong>Endings found: ${state.endingGallery.length} / 10</strong></p>
+    <div class="gallery">${gallery}</div>
+    <div class="result-actions">
+      <p class="small muted">The result code contains your name, route, scores and ending. Send it to your teacher, or print the card.</p>
+      <div class="actions">
+        <button class="btn primary" id="copyCode" type="button">Copy result code</button>
+        <button class="btn" id="downloadResult" type="button">Download JSON</button>
+        <button class="btn" id="printEnding" type="button">Print ending card</button>
+        <button class="btn" id="playAgain" type="button">Play again</button>
+        <button class="btn ghost" id="hardReset" type="button">Erase all progress</button>
+      </div>
+    </div>
+  </section>`);
+  el.querySelector("#copyCode").addEventListener("click",copyCode);
+  el.querySelector("#downloadResult").addEventListener("click",downloadResult);
+  el.querySelector("#printEnding").addEventListener("click",()=>{ fillPrintCard(); window.print(); });
+  el.querySelector("#playAgain").addEventListener("click",()=>resetStory(true));
+  el.querySelector("#hardReset").addEventListener("click",()=>{ if(confirm("Erase the gallery, scores and current story?")) hardReset(); });
+  return el;
+}
+
+function resetStory(keep){
+  const name = state.name;
+  const quiz = keep ? Object.fromEntries(Object.entries(state.quiz).filter(([k])=>k==="c1"||k==="v1")) : {};
+  const gallery = keep ? state.endingGallery : [];
+  state = defaultState();
+  state.name = name;
+  if(keep){ state.quiz = quiz; state.endingGallery = gallery; state.replay = true; }
+  state.node = "P1"; state.started = false;
+  save(); render();
+}
+function hardReset(){ state = defaultState(); save(); render(); }
+
+function resultObj(){
+  const q = {};
+  Object.keys(state.quiz).forEach(k=>{ q[k] = {s:state.quiz[k].score,t:state.quiz[k].total}; });
+  return {v:5,n:state.name||"",e:state.lastEnding||state.node,t:state.tokens,h:state.jacketHolder,p:state.posted,es:state.evidenceSource,tc:state.tessClaim,ms:state.museum,fs:state.finalScene,r:state.route,g:state.games,q,eg:state.endingGallery,at:new Date().toISOString()};
+}
+function b64url(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,""); }
+function makeCode(){ return "S07-" + b64url(JSON.stringify(resultObj())); }
+async function copyCode(){
+  const code = makeCode();
+  try{ await navigator.clipboard.writeText(code); toast("Result code copied."); }
+  catch(e){ window.prompt("Copy this result code:",code); }
+}
+function downloadResult(){
+  const blob = new Blob([JSON.stringify(resultObj(),null,2)],{type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "sample07-result.json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function fillPrintCard(){
+  const r = resultObj();
+  const meta = ENDING_META[r.e] || {title:r.e,num:"?"};
+  const q = Object.entries(r.q).map(([k,v])=>`${k.toUpperCase()} ${v.s}/${v.t}`).join(" · ") || "—";
+  const t = r.t;
+  const holder = r.h==="kopy" ? "Sold to Kopy" : r.h==="elias" ? "Sold to Elias" : r.h==="mara" ? "With Mara" : r.h==="museum" ? "At the museum" : "Still with the student";
+  const proof = t.evidence===true ? (r.es==="newspaper" ? "2006 clipping" : "Comparison") : "None publishable";
+  const deposit = ["E1","E4","E7","E10"].includes(r.e) ? "Paid" : "Not paid";
+  const code = makeCode();
+  document.getElementById("printCard").innerHTML = `<div class="pc">
+    <div class="pc-head">Sample 07 · Archive record</div>
+    <h1>${esc(meta.title)}</h1>
+    <div class="sub">Sample 07: The Midnight Reissue · Ending ${meta.num||"?"} of 10 · ${esc(r.n||"Unnamed")}</div>
+    <table>
+      <tr><th>Sample tab</th><td>${t.label===true?"Secured":t.label===false?"Missed":"Not checked"}</td><th>Star pattern</th><td>${t.pattern===true?"Understood":t.pattern===false?"Missed":"Not checked"}</td></tr>
+      <tr><th>Photo</th><td>${r.p===true?"Posted":r.p===false?"Kept quiet":"Not posted"}</td><th>Jacket</th><td>${holder}</td></tr>
+      <tr><th>Proof</th><td>${proof}</td><th>Deposit</th><td>${deposit}</td></tr>
+      <tr><th>Tess’s claim</th><td>${r.tc?"Known":"Not known"}</td><th>Museum offer</th><td>${r.ms?"Heard":"Not heard"}</td></tr>
+      <tr><th>Final scene</th><td>${esc(r.fs||"—")}</td><th>Ending</th><td>${esc(meta.num||"?")} of 10</td></tr>
+      <tr><th>Tasks</th><td colspan="3">${q}</td></tr>
+      <tr><th>Why this ending</th><td colspan="3">${esc(meta.note||"")}</td></tr>
+    </table>
+    <p class="note"><strong>Teacher note:</strong> This card was generated in the student’s browser. The result code below can be checked on the separate teacher page. It is a classroom record, not a secure signature.</p>
+    <p class="note"><strong>Result code:</strong></p>
+    <div class="code">${esc(code)}</div>
+    <p class="note" style="margin-top:26px">Teacher signature: ______________________________ &nbsp;&nbsp; Date: ______________</p>
+  </div>`;
+}
+
+const NODES = {
+  P1,G1,P3,P4,D1,H1,G2H,H3K,H3E,H4K,H4E,Q1,G2Q,Q2A,F1,F2,F3,G3,
+  E1:()=>endingView("E1"),E2:()=>endingView("E2"),E3:()=>endingView("E3"),E4:()=>endingView("E4"),
+  E5:()=>endingView("E5"),E6:()=>endingView("E6"),E7:()=>endingView("E7"),E8:()=>endingView("E8"),
+  E9:()=>endingView("E9"),E10:()=>endingView("E10")
+};
+
+const notesBtn = document.getElementById("notesBtn");
+const glossary = document.getElementById("glossary");
+const glossaryClose = document.getElementById("glossaryClose");
+function openGlossary(){ glossary.hidden = false; glossaryClose.focus(); }
+function closeGlossary(){ glossary.hidden = true; notesBtn.focus(); }
+notesBtn.addEventListener("click",openGlossary);
+glossaryClose.addEventListener("click",closeGlossary);
+glossary.addEventListener("click",e=>{ if(e.target===glossary) closeGlossary(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !glossary.hidden) closeGlossary(); });
+
+state = loadState();
+if(!Object.prototype.hasOwnProperty.call(NODES,state.node)) state.node = "P1";
+enterEffects(state.node);
+save();
+render();
+</script>
+</body>
+</html>
