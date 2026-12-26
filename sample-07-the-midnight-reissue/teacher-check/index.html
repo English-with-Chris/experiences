@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sample 07 — Teacher Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1510;--green:#1f5b43;--green-2:#2f7a58;--cream:#f3e8d0;--paper:#f7eedb;--amber:#d9a441;--amber-2:#f2c56d;--rust:#bf5a3d;--muted:#9caa9e;--line:rgba(243,232,208,.16);--serif:"Fraunces",Georgia,serif;--sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:var(--sans);font-size:16px;line-height:1.58;color:var(--cream);background-color:#07100b;background-image:radial-gradient(1000px 580px at 82% -8%,rgba(217,164,65,.14),transparent 62%),radial-gradient(900px 600px at -10% 105%,rgba(47,122,88,.2),transparent 60%),repeating-linear-gradient(90deg,rgba(243,232,208,.03) 0 1px,transparent 1px 78px),repeating-linear-gradient(0deg,rgba(243,232,208,.03) 0 1px,transparent 1px 78px)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.55) 100%)}
+.shell{position:relative;z-index:2;max-width:960px;margin:0 auto;padding:clamp(22px,4vw,48px) clamp(14px,2.5vw,24px) 80px}
+.card{background:linear-gradient(180deg,rgba(16,33,24,.94),rgba(8,17,12,.97));border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3.4vw,36px);margin:0 0 22px;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(45deg,rgba(243,232,208,.022) 0 2px,transparent 2px 14px);opacity:.65}
+.card > *{position:relative;z-index:1}
+.kicker{margin:0 0 12px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+h1,h2{font-family:var(--serif);margin:0 0 14px;line-height:1.05;letter-spacing:-.025em}
+h1{font-size:clamp(34px,5.5vw,54px);font-weight:900}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900}
+p{margin:0 0 12px}
+.small{font-size:12px;font-family:var(--mono);letter-spacing:.01em;color:var(--muted);line-height:1.5}
+textarea{width:100%;min-height:140px;padding:14px;border:1px solid rgba(243,232,208,.22);border-radius:12px;font:13px/1.5 var(--mono);background:rgba(243,232,208,.05);color:var(--cream);resize:vertical}
+textarea:focus{outline:2px solid var(--amber);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{appearance:none;border:1px solid rgba(243,232,208,.28);background:rgba(243,232,208,.05);color:var(--cream);padding:11px 15px;border-radius:10px;font:600 14px/1.2 var(--sans);cursor:pointer;transition:.18s ease}
+.btn:hover{border-color:var(--amber);transform:translateY(-1px)}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1307}
+.btn.primary:hover{background:var(--amber-2)}
+.file{display:inline-block;position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.warn{padding:13px 15px;border-left:4px solid var(--amber);background:rgba(217,164,65,.1);border-radius:0 10px 10px 0;font-size:13px;margin:14px 0 0;color:#e6d7bd}
+.report{background:linear-gradient(180deg,#fcf6e7 0%,#f4e8d0 100%);color:#18231c;border-color:rgba(255,255,255,.55);padding-top:clamp(26px,3.8vw,42px)}
+.report::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:linear-gradient(90deg,var(--green),var(--green-2) 45%,var(--amber));opacity:.95;z-index:2}
+.report > *{position:relative;z-index:3}
+.report h2{color:#132018;margin-bottom:6px}
+.report .small{color:#667266}
+.report .best{display:inline-block;background:var(--amber);color:#1a1307;border-radius:6px;padding:5px 9px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{border:1px solid rgba(24,35,28,.2);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:rgba(31,91,67,.09);width:28%;font-weight:600}
+.ok{color:#14553b;font-weight:700}.bad{color:#a8442e;font-weight:700}
+.note{padding:13px 15px;border-left:4px solid var(--green);background:rgba(31,91,67,.08);border-radius:0 10px 10px 0;font-size:14px;margin-top:6px}
+ul{margin:8px 0 14px;padding-left:22px}
+details{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(243,232,208,.04);margin-top:14px}
+summary{cursor:pointer;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+.answer-grid h3{margin:0 0 6px;font-family:var(--serif);font-size:17px;color:#f3e8d0}
+.answer-grid p{font-size:14px;line-height:1.55}
+.err{color:#e7a28e;font-weight:600;font-family:var(--mono);font-size:13px}
+@media(max-width:700px){.answer-grid{grid-template-columns:1fr}th{width:38%}}
+@media print{
+  @page{size:A4;margin:16mm}
+  body{background:#fff!important;color:#111}
+  body::before{display:none}
+  .shell{padding:0;max-width:none}
+  .card{box-shadow:none;border:1px solid #bbb;border-radius:0;background:#fff;color:#111}
+  .card::before{display:none}
+  .no-print{display:none!important}
+  .report{border:0!important;padding:0!important;background:#fff!important}
+  .report::before{display:none}
+  .report .small{color:#555}
+  th{background:#f2f2f2}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <section class="card no-print">
+    <p class="kicker">Sample 07 · Teacher console</p>
+    <h1>Read a student result</h1>
+    <p>Paste the <strong>S07-</strong> code the student sends you, or upload their <code>sample07-result.json</code> file. Everything is decoded in this browser; nothing is uploaded.</p>
+    <textarea id="input" placeholder="S07-eyJ2IjozLCJuIjoi..."></textarea>
+    <div class="actions">
+      <button class="btn primary" id="read" type="button">Read result</button>
+      <label class="file btn">Upload JSON<input type="file" id="file" accept=".json,application/json"></label>
+      <button class="btn" id="clear" type="button">Clear</button>
+    </div>
+    <div class="warn"><strong>Not authenticated.</strong> The code is Base64URL-encoded JSON, not signed or encrypted. A student can edit local storage or construct a different code. Treat this as a self-reported classroom record, not proof of achievement. For confirmation, ask for the printed ending card or ask the student to explain their route and choices.</div>
+  </section>
+
+  <section class="card report" id="report" hidden></section>
+
+  <section class="card no-print">
+    <details>
+      <summary>Answer key and mini-game thresholds</summary>
+      <div class="answer-grid">
+        <div>
+          <h3>Jo’s voicemail · C1</h3>
+          <p>1 B · 2 A · 3 C · 4 B · 5 A</p>
+          <h3>Viral post · C2H</h3>
+          <p>1 B · 2 A · 3 A · 4 B</p>
+          <h3>Mara at the intercom · C2Q</h3>
+          <p>1 B · 2 A · 3 B · 4 A</p>
+          <h3>Vocabulary in context · V1</h3>
+          <p>1 B · 2 C · 3 A · 4 B · 5 A · 6 C · 7 C · 8 B</p>
+        </div>
+        <div>
+          <h3>Inspect the Jacket · G1</h3>
+          <p>Students tap a marker to read about one detail, then must press “Add to my proof” to select it. Pass needs the blank cream sample tab plus at least two of woven check, real silver chain, star-pattern lining. No normal features allowed: black leather sleeves or black buttons fail the check.</p>
+          <h3>Spot the Copy · G2H</h3>
+          <p>Different: check pattern, chain, lining, sample tab. Same: leather sleeves, collar shape, buttons, pockets. Pass: at least three differences and no more than one false “different”.</p>
+          <h3>The Loom · G2Q</h3>
+          <p>Complete at least two of three rounds.</p>
+          <h3>The Reissue Table · G3</h3>
+          <p>Any keep choice and any added piece. The change must not contradict the kept detail: wool↔denim, leather↔plant-based leather, chain↔brooch, star lining↔neon reprint are conflicts. Change must be recycled denim, plant-based leather or removable brooch. Credit must name Mara Voss and permission. Release must be small and numbered. Neon star, “inspired by”, or mass-market fail.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+</main>
+
+<script>
+const ENDINGS = {
+  E1:{title:"The Payday",num:1,best:false,note:"Took the money; the jacket left. Deposit paid; Mara gets no credit."},
+  E2:{title:"The Receipt",num:2,best:false,note:"Posted with publishable proof. Kopy withdraws the revival. Deposit paid only if the jacket was already sold."},
+  E3:{title:"The Rumour",num:3,best:false,note:"Posted without publishable proof. Launch went ahead. Deposit paid only if the jacket was already sold."},
+  E4:{title:"The Handover",num:4,best:false,note:"Returned with understanding of the star; no commercial reissue yet, no deposit."},
+  E5:{title:"Wrong Door",num:5,best:false,note:"Returned without understanding the star. The archive got the jacket; no deposit."},
+  E6:{title:"Runway Crash",num:6,best:false,note:"Wore the jacket into the launch. Viral fame, no credit for Mara, no deposit."},
+  E7:{title:"Sample 07, Reissued",num:7,best:true,note:"Best ending. Kept the sample tab, understood the star, refused the money, passed the reissue check. Mara licenses one small numbered reissue; archive fee pays the deposit."},
+  E8:{title:"Almost Credited",num:8,best:false,note:"Reissue failed on a contradictory change, credit or release. No deposit."}
+};
+const NOTES = {
+  E1:["Ask her to explain what the £400 bought and what it cost.","Ask what she would say to Mara if Mara rang her."],
+  E2:["Ask her to show you the difference between proof and a rumour.","Ask why the jacket may still be gone even when the launch stops."],
+  E3:["Ask her to name the missing publishable evidence.","Ask what she could have done differently before posting."],
+  E4:["Ask why Mara would take the jacket back but refuse a reissue for now.","Ask what the difference is between returning an object and returning a story."],
+  E5:["Ask her to explain the star and why it matters.","Ask why Tess says she brought the object but not the story."],
+  E6:["Ask her who gets credit for the jacket at the end.","Ask what she would change about her final decision."],
+  E7:["Ask her to justify the credit line and the small release.","Ask why refusing the money made the reissue possible.","Ask her to describe the reissue in 60 seconds."],
+  E8:["Ask which choice broke Mara’s terms.","Ask what a credited reissue needs that a copy does not."]
+};
+const TASK_NAMES = {c1:"Jo’s voicemail",c2h:"Viral post",c2q:"Mara’s intercom",v1:"Vocabulary in context"};
+const G1_NAMES = {label:"Sample tab",star:"Star lining",chain:"Silver chain",weave:"Woven check",sleeves:"Leather sleeves",buttons:"Black buttons"};
+
+function esc(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function decode(input){
+  let s = input.trim();
+  if(!s) throw new Error("Paste a result code or JSON first.");
+  if(s.startsWith("S07-")) s = s.slice(4);
+  if(s.startsWith("{")) return JSON.parse(s);
+  s = s.replace(/-/g,"+").replace(/_/g,"/");
+  while(s.length % 4) s += "=";
+  const json = decodeURIComponent(escape(atob(s)));
+  return JSON.parse(json);
+}
+function yesNo(v){ return v===true?"Yes":v===false?"No":"Not checked"; }
+function holderText(h){
+  return h==="kopy"?"Sold to Kopy":h==="elias"?"Sold to Elias":h==="mara"?"With Mara":"Still with student";
+}
+function proofText(d){
+  if(!(d.t && d.t.evidence===true)) return "None publishable";
+  return d.es==="newspaper" ? "2006 newspaper clipping" : "Side-by-side comparison";
+}
+function depositText(d){
+  const e = d.e; const sold = !!(d.t && d.t.money);
+  if(e==="E1"||e==="E7") return "Paid";
+  if(e==="E2"||e==="E3") return sold ? "Paid" : "Not paid";
+  return "Not paid";
+}
+function reportHtml(d){
+  const end = ENDINGS[d.e] || {title:d.e||"Unknown",num:"?",best:false,note:""};
+  const t = d.t || {}; const q = d.q || {}; const g = d.g || {}; const r = d.r || {}; const x = d.x;
+  const quizRows = Object.keys(TASK_NAMES).filter(k=>q[k]).map(k=>`<tr><th>${TASK_NAMES[k]}</th><td>${q[k].s} / ${q[k].t}</td></tr>`).join("");
+  const g1Names = g.g1 && Array.isArray(g.g1.selected) ? g.g1.selected.map(id=>G1_NAMES[id]||id).join(", ") : "";
+  const gameRows = [
+    g.g1 ? `<tr><th>G1 Inspect the Jacket</th><td class="${g.g1.pass?"ok":"bad"}">${g.g1.pass?"PASS":"FAIL"}${g1Names?` — proof list: ${esc(g1Names)}`:""}</td></tr>` : "",
+    g.g2h ? `<tr><th>G2H Spot the Copy</th><td class="${g.g2h.pass?"ok":"bad"}">${g.g2h.pass?"PASS":"FAIL"} — ${g.g2h.correctDiff}/4 differences, ${g.g2h.wrongDiff} false</td></tr>` : "",
+    g.g2q ? `<tr><th>G2Q The Loom</th><td class="${g.g2q.pass?"ok":"bad"}">${g.g2q.pass?"PASS":"FAIL"} — ${g.g2q.roundsWon}/3 rounds</td></tr>` : "",
+    g.g3 ? `<tr><th>G3 Reissue Table</th><td class="${g.g3.pass?"ok":"bad"}">${g.g3.pass?"PASS":"FAIL"}${g.g3.reasons&&g.g3.reasons.length?` — ${esc(g.g3.reasons.join("; "))}`:""}</td></tr>` : ""
+  ].join("");
+  const reissue = x ? `<tr><th>Reissue choices</th><td>Kept: ${esc(x.keep||"—")}<br>Changed: ${esc(x.change||"—")}<br>Added: ${esc(x.add||"—")}<br>Credit: ${esc(x.credit||"—")}<br>Release: ${esc(x.release||"—")}</td></tr>` : "";
+  const route = `<tr><th>First decision</th><td>${r.d1==="post"?"Posted the photo early":r.d1==="quiet"?"Kept it quiet at first":"—"}</td><th>Photo now</th><td>${d.p===true?"Posted":d.p===false?"Not posted":"—"}</td></tr>
+    <tr><th>Final choice</th><td>${esc(r.d3||"—")}</td><th>Jacket holder</th><td>${holderText(d.h)}</td></tr>`;
+  const tokens = `<tr><th>Sample tab</th><td>${yesNo(t.label)}</td><th>Star pattern</th><td>${yesNo(t.pattern)}</td></tr>
+    <tr><th>Publishable proof</th><td>${proofText(d)}</td><th>Money taken</th><td>${t.money?`Yes — ${t.money==="elias"?"Elias":"Kopy"}`:"No"}</td></tr>`;
+  const notes = (NOTES[d.e]||[]).map(n=>`<li>${esc(n)}</li>`).join("");
+  const gallery = (d.eg||[]).length;
+  return `<p class="kicker" style="color:#1f5b43">Student record</p>
+    <h2>${esc(end.title)} ${end.best?'<span class="best">Best ending</span>':""}</h2>
+    <p class="small">${esc(end.note||"")}</p>
+    <table>
+      <tr><th>Student</th><td>${esc(d.n||"Unnamed")}</td><th>Submitted</th><td>${esc(d.at||"—")}</td></tr>
+      <tr><th>Ending</th><td>${esc(d.e||"?")} — ${esc(end.title)} (${end.num} of 8)</td><th>Deposit</th><td>${depositText(d)}</td></tr>
+      ${tokens}
+      ${route}
+      <tr><th>Endings found</th><td colspan="3">${gallery} / 8</td></tr>
+    </table>
+    <h2 style="font-size:20px;margin-top:22px">Task scores</h2>
+    <table>${quizRows || '<tr><td>No tasks recorded.</td></tr>'}</table>
+    <h2 style="font-size:20px;margin-top:22px">Mini-games</h2>
+    <table>${gameRows || '<tr><td>No mini-games recorded.</td></tr>'}${reissue}</table>
+    <div class="note"><strong>What to ask next lesson</strong><ul>${notes || "<li>Ask the student to retell the route and explain one decision.</li>"}</ul></div>
+    <div class="actions no-print"><button class="btn" id="printReport" type="button">Print report</button></div>`;
+}
+const input = document.getElementById("input");
+const report = document.getElementById("report");
+function read(){
+  try{
+    const data = decode(input.value);
+    report.hidden = false;
+    report.innerHTML = reportHtml(data);
+    const p = document.getElementById("printReport");
+    if(p) p.addEventListener("click",()=>window.print());
+    if(!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      report.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  }catch(e){
+    report.hidden = false;
+    report.innerHTML = `<p class="err">Could not read that code. ${esc(e.message)}</p>`;
+  }
+}
+document.getElementById("read").addEventListener("click",read);
+document.getElementById("clear").addEventListener("click",()=>{ input.value=""; report.hidden=true; report.innerHTML=""; });
+document.getElementById("file").addEventListener("change",(e)=>{
+  const f = e.target.files[0]; if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{ input.value = reader.result; read(); };
+  reader.readAsText(f);
+});
+</script>
+</body>
+</html>
