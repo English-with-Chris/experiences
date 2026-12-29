@@ -73,7 +73,7 @@ summary{cursor:pointer;font-family:var(--mono);font-size:11px;font-weight:600;le
     <p class="kicker">Sample 07 · Teacher console</p>
     <h1>Read a student result</h1>
     <p>Paste the <strong>S07-</strong> code the student sends you, or upload their <code>sample07-result.json</code> file. Everything is decoded in this browser; nothing is uploaded.</p>
-    <textarea id="input" placeholder="S07-eyJ2IjozLCJuIjoi..."></textarea>
+    <textarea id="input" placeholder="S07-eyJ2Ijo1LCJuIjoi..."></textarea>
     <div class="actions">
       <button class="btn primary" id="read" type="button">Read result</button>
       <label class="file btn">Upload JSON<input type="file" id="file" accept=".json,application/json"></label>
@@ -92,21 +92,21 @@ summary{cursor:pointer;font-family:var(--mono);font-size:11px;font-weight:600;le
           <h3>Jo’s voicemail · C1</h3>
           <p>1 B · 2 A · 3 C · 4 B · 5 A</p>
           <h3>Viral post · C2H</h3>
-          <p>1 B · 2 A · 3 A · 4 B</p>
+          <p>1 B · 2 B · 3 A · 4 A · 5 B</p>
           <h3>Mara at the intercom · C2Q</h3>
           <p>1 B · 2 A · 3 B · 4 A</p>
           <h3>Vocabulary in context · V1</h3>
-          <p>1 B · 2 C · 3 A · 4 B · 5 A · 6 C · 7 C · 8 B</p>
+          <p>1 B · 2 C · 3 A · 4 B · 5 C · 6 A · 7 C · 8 B</p>
         </div>
         <div>
           <h3>Inspect the Jacket · G1</h3>
-          <p>Students tap a marker to read about one detail, then must press “Add to my proof” to select it. Pass needs the blank cream sample tab plus at least two of woven check, real silver chain, star-pattern lining. No normal features allowed: black leather sleeves or black buttons fail the check.</p>
+          <p>Compare with the 2006 show reference card. Pass needs the blank cream sample tab plus at least two of woven check, real silver chain, star-pattern lining. Normal features (black leather sleeves, black buttons) fail the check.</p>
           <h3>Spot the Copy · G2H</h3>
           <p>Different: check pattern, chain, lining, sample tab. Same: leather sleeves, collar shape, buttons, pockets. Pass: at least three differences and no more than one false “different”.</p>
           <h3>The Loom · G2Q</h3>
           <p>Complete at least two of three rounds.</p>
-          <h3>The Reissue Table · G3</h3>
-          <p>Any keep choice and any added piece. The change must not contradict the kept detail: wool↔denim, leather↔plant-based leather, chain↔brooch, star lining↔neon reprint are conflicts. Change must be recycled denim, plant-based leather or removable brooch. Credit must name Mara Voss and permission. Release must be small and numbered. Neon star, “inspired by”, or mass-market fail.</p>
+          <h3>The Credit Table · G3</h3>
+          <p>Correct: credit B (Mara Voss, Tess Okafor, Okafor family, with permission), star A (original lining archived, fifty new jackets plain), release A (small numbered reissue, both names). Any other choice fails with a reason.</p>
         </div>
       </div>
     </details>
@@ -115,27 +115,46 @@ summary{cursor:pointer;font-family:var(--mono);font-size:11px;font-weight:600;le
 
 <script>
 const ENDINGS = {
-  E1:{title:"The Payday",num:1,best:false,note:"Took the money; the jacket left. Deposit paid; Mara gets no credit."},
-  E2:{title:"The Receipt",num:2,best:false,note:"Posted with publishable proof. Kopy withdraws the revival. Deposit paid only if the jacket was already sold."},
-  E3:{title:"The Rumour",num:3,best:false,note:"Posted without publishable proof. Launch went ahead. Deposit paid only if the jacket was already sold."},
-  E4:{title:"The Handover",num:4,best:false,note:"Returned with understanding of the star; no commercial reissue yet, no deposit."},
-  E5:{title:"Wrong Door",num:5,best:false,note:"Returned without understanding the star. The archive got the jacket; no deposit."},
-  E6:{title:"Runway Crash",num:6,best:false,note:"Wore the jacket into the launch. Viral fame, no credit for Mara, no deposit."},
-  E7:{title:"Sample 07, Reissued",num:7,best:true,note:"Best ending. Kept the sample tab, understood the star, refused the money, passed the reissue check. Mara licenses one small numbered reissue; archive fee pays the deposit."},
-  E8:{title:"Almost Credited",num:8,best:false,note:"Reissue failed on a contradictory change, credit or release. No deposit."}
+  E1:{title:"The Payday",num:1,note:"Took the money; the jacket left. Deposit paid; credit incomplete.",complete:false},
+  E2:{title:"The Receipt",num:2,note:"Posted with evidence. Kopy pauses sales while it reviews the agreement. Deposit not paid.",complete:false},
+  E3:{title:"The Rumour",num:3,note:"Posted without evidence. Kopy calls it a rumour. Deposit not paid.",complete:false},
+  E4:{title:"The Clean Credit",num:4,note:"Gave the jacket to Mara alone. Lawyer pays the finder’s fee. Deposit paid; Okafor family not credited.",complete:false},
+  E5:{title:"Wrong Door",num:5,note:"Returned the jacket without understanding the star. Deposit not paid.",complete:false},
+  E6:{title:"Runway Crash",num:6,note:"Wore the jacket into the launch. Viral moment; no credit for Tess; deposit not paid.",complete:false},
+  E7:{title:"The Common Thread",num:7,note:"Most complete ending. Joint museum archive and small credited reissue; both names; star stays in the archive. Museum fee pays the deposit.",complete:true},
+  E8:{title:"Almost Credited",num:8,note:"The museum could not accept the label. Nia leaves with the jacket. Deposit not paid.",complete:false},
+  E9:{title:"The Collector’s Archive",num:9,note:"Left with Elias without payment. Preserved privately; deposit not paid.",complete:false},
+  E10:{title:"The Fine Print",num:10,note:"Forced a credit correction with evidence. Kopy adds Tess and the Okafor family, still mass-produces. Deposit paid.",complete:false}
 };
 const NOTES = {
-  E1:["Ask her to explain what the £400 bought and what it cost.","Ask what she would say to Mara if Mara rang her."],
-  E2:["Ask her to show you the difference between proof and a rumour.","Ask why the jacket may still be gone even when the launch stops."],
+  E1:["Ask her what the £400 bought and what it cost.","Ask what she would say to Mara if Mara rang her."],
+  E2:["Ask her to show the difference between proof and a rumour.","Ask why Kopy paused sales rather than stopping the revival."],
   E3:["Ask her to name the missing publishable evidence.","Ask what she could have done differently before posting."],
-  E4:["Ask why Mara would take the jacket back but refuse a reissue for now.","Ask what the difference is between returning an object and returning a story."],
+  E4:["Ask what is missing from the label, even though the jacket went to Mara.","Ask whether Tess’s family should be named and why."],
   E5:["Ask her to explain the star and why it matters.","Ask why Tess says she brought the object but not the story."],
   E6:["Ask her who gets credit for the jacket at the end.","Ask what she would change about her final decision."],
-  E7:["Ask her to justify the credit line and the small release.","Ask why refusing the money made the reissue possible.","Ask her to describe the reissue in 60 seconds."],
-  E8:["Ask which choice broke Mara’s terms.","Ask what a credited reissue needs that a copy does not."]
+  E7:["Ask her to justify both names on the label.","Ask why the star stays in the archive.","Ask her to describe the reissue in 60 seconds."],
+  E8:["Ask which choice broke the museum agreement.","Ask what a credited reissue needs that a copy does not."],
+  E9:["Ask who can see the jacket now.","Ask whether private preservation is fair to the two families."],
+  E10:["Ask what she won and what she did not win.","Ask why credit is not the same as permission."]
 };
 const TASK_NAMES = {c1:"Jo’s voicemail",c2h:"Viral post",c2q:"Mara’s intercom",v1:"Vocabulary in context"};
 const G1_NAMES = {label:"Sample tab",star:"Star lining",chain:"Silver chain",weave:"Woven check",sleeves:"Leather sleeves",buttons:"Black buttons"};
+const CREDIT_LABELS = {
+  B:"Mara Voss / Tess Okafor / Okafor family, with permission",
+  A:"Mara Voss only",
+  C:"Kopy Studio"
+};
+const STAR_LABELS = {
+  A:"Star lining archived; new jackets plain",
+  B:"Star licensed to Kopy",
+  C:"Star reprinted in neon pink"
+};
+const RELEASE_LABELS = {
+  A:"Small numbered reissue — 50 pieces",
+  B:"Mass-market drop",
+  C:"Private collection only"
+};
 
 function esc(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function decode(input){
@@ -150,50 +169,48 @@ function decode(input){
 }
 function yesNo(v){ return v===true?"Yes":v===false?"No":"Not checked"; }
 function holderText(h){
-  return h==="kopy"?"Sold to Kopy":h==="elias"?"Sold to Elias":h==="mara"?"With Mara":"Still with student";
+  return h==="kopy"?"Sold to Kopy":h==="elias"?"Sold to Elias":h==="mara"?"With Mara":h==="museum"?"At the museum":"Still with Nia";
 }
 function proofText(d){
   if(!(d.t && d.t.evidence===true)) return "None publishable";
   return d.es==="newspaper" ? "2006 newspaper clipping" : "Side-by-side comparison";
 }
-function depositText(d){
-  const e = d.e; const sold = !!(d.t && d.t.money);
-  if(e==="E1"||e==="E7") return "Paid";
-  if(e==="E2"||e==="E3") return sold ? "Paid" : "Not paid";
-  return "Not paid";
-}
+function depositText(d){ return ["E1","E4","E7","E10"].includes(d.e) ? "Paid" : "Not paid"; }
+function sceneText(fs){ return fs==="kopy"?"Kopy launch":fs==="elias"?"Elias’s bookstall":fs==="tess"?"Tess’s stall":fs==="museum"?"Museum credit table":"—"; }
 function reportHtml(d){
-  const end = ENDINGS[d.e] || {title:d.e||"Unknown",num:"?",best:false,note:""};
-  const t = d.t || {}; const q = d.q || {}; const g = d.g || {}; const r = d.r || {}; const x = d.x;
+  const end = ENDINGS[d.e] || {title:d.e||"Unknown",num:"?",note:""};
+  const t = d.t || {}; const q = d.q || {}; const g = d.g || {}; const r = d.r || {};
   const quizRows = Object.keys(TASK_NAMES).filter(k=>q[k]).map(k=>`<tr><th>${TASK_NAMES[k]}</th><td>${q[k].s} / ${q[k].t}</td></tr>`).join("");
   const g1Names = g.g1 && Array.isArray(g.g1.selected) ? g.g1.selected.map(id=>G1_NAMES[id]||id).join(", ") : "";
+  const g3 = g.g3;
   const gameRows = [
     g.g1 ? `<tr><th>G1 Inspect the Jacket</th><td class="${g.g1.pass?"ok":"bad"}">${g.g1.pass?"PASS":"FAIL"}${g1Names?` — proof list: ${esc(g1Names)}`:""}</td></tr>` : "",
     g.g2h ? `<tr><th>G2H Spot the Copy</th><td class="${g.g2h.pass?"ok":"bad"}">${g.g2h.pass?"PASS":"FAIL"} — ${g.g2h.correctDiff}/4 differences, ${g.g2h.wrongDiff} false</td></tr>` : "",
     g.g2q ? `<tr><th>G2Q The Loom</th><td class="${g.g2q.pass?"ok":"bad"}">${g.g2q.pass?"PASS":"FAIL"} — ${g.g2q.roundsWon}/3 rounds</td></tr>` : "",
-    g.g3 ? `<tr><th>G3 Reissue Table</th><td class="${g.g3.pass?"ok":"bad"}">${g.g3.pass?"PASS":"FAIL"}${g.g3.reasons&&g.g3.reasons.length?` — ${esc(g.g3.reasons.join("; "))}`:""}</td></tr>` : ""
+    g3 ? `<tr><th>G3 The Credit Table</th><td class="${g3.pass?"ok":"bad"}">${g3.pass?"PASS":"FAIL"}${g3.reasons&&g3.reasons.length?` — ${esc(g3.reasons.join("; "))}`:""}</td></tr>` : ""
   ].join("");
-  const reissue = x ? `<tr><th>Reissue choices</th><td>Kept: ${esc(x.keep||"—")}<br>Changed: ${esc(x.change||"—")}<br>Added: ${esc(x.add||"—")}<br>Credit: ${esc(x.credit||"—")}<br>Release: ${esc(x.release||"—")}</td></tr>` : "";
+  const credit = g3 ? `<tr><th>Chosen label</th><td>Credit: ${esc(CREDIT_LABELS[g3.credit]||g3.credit||"—")}<br>Star: ${esc(STAR_LABELS[g3.star]||g3.star||"—")}<br>Release: ${esc(RELEASE_LABELS[g3.release]||g3.release||"—")}</td></tr>` : "";
   const route = `<tr><th>First decision</th><td>${r.d1==="post"?"Posted the photo early":r.d1==="quiet"?"Kept it quiet at first":"—"}</td><th>Photo now</th><td>${d.p===true?"Posted":d.p===false?"Not posted":"—"}</td></tr>
-    <tr><th>Final choice</th><td>${esc(r.d3||"—")}</td><th>Jacket holder</th><td>${holderText(d.h)}</td></tr>`;
+    <tr><th>Final scene</th><td>${esc(sceneText(d.fs))}</td><th>Final choice</th><td>${esc(r.d3||"—")}</td></tr>`;
   const tokens = `<tr><th>Sample tab</th><td>${yesNo(t.label)}</td><th>Star pattern</th><td>${yesNo(t.pattern)}</td></tr>
-    <tr><th>Publishable proof</th><td>${proofText(d)}</td><th>Money taken</th><td>${t.money?`Yes — ${t.money==="elias"?"Elias":"Kopy"}`:"No"}</td></tr>`;
+    <tr><th>Publishable proof</th><td>${proofText(d)}</td><th>Money taken</th><td>${t.money?`Yes — ${t.money==="elias"?"Elias":"Kopy"}`:"No"}</td></tr>
+    <tr><th>Tess’s claim</th><td>${yesNo(d.tc)}</td><th>Museum offer</th><td>${yesNo(d.ms)}</td></tr>`;
   const notes = (NOTES[d.e]||[]).map(n=>`<li>${esc(n)}</li>`).join("");
   const gallery = (d.eg||[]).length;
   return `<p class="kicker" style="color:#1f5b43">Student record</p>
-    <h2>${esc(end.title)} ${end.best?'<span class="best">Best ending</span>':""}</h2>
+    <h2>${esc(end.title)} ${end.complete?'<span class="best">Most complete ending</span>':""}</h2>
     <p class="small">${esc(end.note||"")}</p>
     <table>
       <tr><th>Student</th><td>${esc(d.n||"Unnamed")}</td><th>Submitted</th><td>${esc(d.at||"—")}</td></tr>
-      <tr><th>Ending</th><td>${esc(d.e||"?")} — ${esc(end.title)} (${end.num} of 8)</td><th>Deposit</th><td>${depositText(d)}</td></tr>
+      <tr><th>Ending</th><td>${esc(d.e||"?")} — ${esc(end.title)} (${end.num} of 10)</td><th>Deposit</th><td>${depositText(d)}</td></tr>
       ${tokens}
+      <tr><th>Jacket holder</th><td>${holderText(d.h)}</td><th>Endings found</th><td>${gallery} / 10</td></tr>
       ${route}
-      <tr><th>Endings found</th><td colspan="3">${gallery} / 8</td></tr>
     </table>
     <h2 style="font-size:20px;margin-top:22px">Task scores</h2>
     <table>${quizRows || '<tr><td>No tasks recorded.</td></tr>'}</table>
     <h2 style="font-size:20px;margin-top:22px">Mini-games</h2>
-    <table>${gameRows || '<tr><td>No mini-games recorded.</td></tr>'}${reissue}</table>
+    <table>${gameRows || '<tr><td>No mini-games recorded.</td></tr>'}${credit}</table>
     <div class="note"><strong>What to ask next lesson</strong><ul>${notes || "<li>Ask the student to retell the route and explain one decision.</li>"}</ul></div>
     <div class="actions no-print"><button class="btn" id="printReport" type="button">Print report</button></div>`;
 }
